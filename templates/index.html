@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1news.uz — O'zbekiston va dunyo yangiliklari</title>
+  <meta name="description" content="Eng so'nggi yangiliklar: iqtisodiyot, siyosat, jamiyat, madaniyat, sport va texnologiya.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Shriftlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Tanlangan mavzuni (tungi/kunduzgi) sahifa chizilishidan oldin qo'llash -->
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- ===================== TOPBAR ===================== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <span class="topbar__date">Shanba, 31 oktabr 2026</span>
+        <ul class="rates">
+          <li>USD <b>12 785,40</b> <span class="up">▲</span></li>
+          <li>EUR <b>13 912,06</b> <span class="down">▼</span></li>
+          <li>RUB <b>158,72</b> <span class="up">▲</span></li>
+        </ul>
+      </div>
+      <div class="topbar__right">
+        <nav class="lang" aria-label="Til">
+          <a href="#" class="is-active">O'z</a>
+          <a href="#">Ўз</a>
+          <a href="#">Ру</a>
+        </nav>
+        <div class="social">
+          <a href="#" aria-label="Telegram"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 9-8.1c.4-.3-.1-.5-.6-.2L6.5 13.2 1.7 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+          <a href="#" aria-label="Youtube"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a>
+          <a href="#" aria-label="X"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L.9 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="1news.uz — bosh sahifa">
+        <span class="logo__mark">1</span><span>news<small>.uz</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Asosiy menyu">
+        <button type="button" class="icon-btn nav__close" data-menu-close aria-label="Menyuni yopish"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L.9 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.5z"/></svg></button>
+        <ul class="nav__list">
+          <li><a href="category.html" class="nav__link">Iqtisodiyot</a></li>
+          <li><a href="category.html" class="nav__link">Siyosat</a></li>
+          <li><a href="category.html" class="nav__link">Jamiyat</a></li>
+          <li><a href="category.html" class="nav__link">Madaniyat</a></li>
+          <li><a href="category.html" class="nav__link">Sport</a></li>
+          <li><a href="category.html" class="nav__link">Dunyo</a></li>
+          <li><a href="category.html" class="nav__link">Texnologiya</a></li>
+          <li><a href="category.html" class="nav__link">Hodisalar</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="icon-btn" data-search-toggle aria-label="Qidiruv" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Tungi rejim"><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button type="button" class="icon-btn burger" data-menu-open aria-label="Menyu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Qidiruv paneli -->
+    <div class="search-panel">
+      <div class="container">
+        <form action="search.html" method="get" class="search-form" role="search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" name="q" placeholder="Yangiliklar ichidan qidirish..." aria-label="Qidiruv so'zi">
+          <button type="submit" class="btn">Qidirish</button>
+        </form>
+        <div class="search-panel__hints">
+          Ko'p qidirilgan:
+          <a href="search.html" class="chip">festival</a>
+          <a href="search.html" class="chip">valyuta kursi</a>
+          <a href="search.html" class="chip">ob-havo</a>
+          <a href="search.html" class="chip">terma jamoa</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="overlay" data-menu-close></div>
+
+  <!-- ===================== TEZKOR XABARLAR ===================== -->
+  <div class="ticker">
+    <div class="container ticker__inner">
+      <span class="ticker__label">Tezkor</span>
+      <div class="ticker__viewport">
+        <ul class="ticker__list">
+          <li><a href="view.html"><time>18:42</time>Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></li>
+          <li><a href="view.html"><time>18:15</time>Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a></li>
+          <li><a href="view.html"><time>17:50</time>Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></li>
+          <li><a href="view.html"><time>17:22</time>Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></li>
+          <li><a href="view.html"><time>16:58</time>Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></li>
+          <li aria-hidden="true"><a href="view.html"><time>18:42</time>Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></li>
+          <li aria-hidden="true"><a href="view.html"><time>18:15</time>Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a></li>
+          <li aria-hidden="true"><a href="view.html"><time>17:50</time>Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></li>
+          <li aria-hidden="true"><a href="view.html"><time>17:22</time>Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></li>
+          <li aria-hidden="true"><a href="view.html"><time>16:58</time>Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ASOSIY QISM ===================== -->
+  <main class="main">
+    <div class="container">
+      <section class="hero" aria-label="Asosiy yangiliklar">
+        <article class="card card--overlay card--xl">
+          <div class="card__media">
+            <img src="img/news/bazaar.svg" alt="">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--solid tag--culture">Madaniyat</span>
+            <h2 class="card__title"><a href="view.html">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a></h2>
+            <p class="card__excerpt">Uch kun davom etadigan festivalda hunarmandlar ko'rgazmasi, folklor konsertlari va milliy taomlar sayli bo'lib o'tadi.</p>
+            <div class="meta">
+              <time class="meta__date">31.10.2026</time>
+              <span class="meta__views">12 480</span>
+              <span class="meta__comments">48</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--overlay">
+          <div class="card__media">
+            <img src="img/news/solar.svg" alt="">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--solid tag--economy">Iqtisodiyot</span>
+            <h3 class="card__title"><a href="view.html">Navoiy viloyatida 500 MVt quvvatli quyosh elektr stansiyasi ishga tushdi</a></h3>
+            <div class="meta">
+              <time class="meta__date">30.10.2026</time>
+              <span class="meta__views">8 905</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--overlay">
+          <div class="card__media">
+            <img src="img/news/sport-football.svg" alt="">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--solid tag--sport">Sport</span>
+            <h3 class="card__title"><a href="view.html">Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a></h3>
+            <div class="meta">
+              <time class="meta__date">30.10.2026</time>
+              <span class="meta__views">6 312</span>
+            </div>
+          </div>
+        </article>
+        <aside class="feed-box">
+          <div class="feed-box__head">
+            So'nggi yangiliklar
+            <span class="live">Jonli</span>
+          </div>
+          <ul class="feed">
+            <li class="feed__item">
+              <time>18:42</time>
+              <div>
+                <a href="view.html">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a>
+                <div><span class="tag tag--economy">Iqtisodiyot</span></div>
+              </div>
+            </li>
+            <li class="feed__item">
+              <time>18:15</time>
+              <div>
+                <a href="view.html">Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a>
+                <div><span class="tag tag--sport">Sport</span></div>
+              </div>
+            </li>
+            <li class="feed__item">
+              <time>17:50</time>
+              <div>
+                <a href="view.html">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a>
+                <div><span class="tag tag--tech">Texnologiya</span></div>
+              </div>
+            </li>
+            <li class="feed__item">
+              <time>17:22</time>
+              <div>
+                <a href="view.html">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a>
+                <div><span class="tag tag--society">Jamiyat</span></div>
+              </div>
+            </li>
+            <li class="feed__item">
+              <time>16:58</time>
+              <div>
+                <a href="view.html">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a>
+                <div><span class="tag tag--world">Dunyo</span></div>
+              </div>
+            </li>
+            <li class="feed__item">
+              <time>16:30</time>
+              <div>
+                <a href="view.html">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a>
+                <div><span class="tag tag--culture">Madaniyat</span></div>
+              </div>
+            </li>
+            <li class="feed__item">
+              <time>16:05</time>
+              <div>
+                <a href="view.html">Kuchli shamol sababli poytaxtning ayrim hududlarida elektr ta'minoti uzildi</a>
+                <div><span class="tag tag--incident">Hodisalar</span></div>
+              </div>
+            </li>
+            <li class="feed__item">
+              <time>15:41</time>
+              <div>
+                <a href="view.html">Mahalliy kengashlarga saylovlar jadvali e'lon qilindi</a>
+                <div><span class="tag tag--politics">Siyosat</span></div>
+              </div>
+            </li>
+            <li class="feed__item">
+              <time>15:12</time>
+              <div>
+                <a href="view.html">Fermerlar uchun tomchilatib sug'orish tizimlariga subsidiya ajratiladi</a>
+                <div><span class="tag tag--economy">Iqtisodiyot</span></div>
+              </div>
+            </li>
+          </ul>
+          <a href="category.html" class="feed-box__more">Barcha yangiliklar</a>
+        </aside>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Ommabop</h2>
+          <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid grid--4 grid--scroll">
+          <article class="card">
+            <div class="card__media">
+              <img src="img/news/tech.svg" alt="" loading="lazy">
+              <span class="tag tag--solid tag--tech">Texnologiya</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="view.html">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></h3>
+              <div class="meta">
+                <time class="meta__date">31.10.2026</time>
+                <span class="meta__views">12 480</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media">
+              <img src="img/news/society.svg" alt="" loading="lazy">
+              <span class="tag tag--solid tag--society">Jamiyat</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="view.html">Ko'ngillilar harakati: 5 mingdan ortiq yoshlar ekologik aksiyaga qo'shildi</a></h3>
+              <div class="meta">
+                <time class="meta__date">30.10.2026</time>
+                <span class="meta__views">8 905</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media">
+              <img src="img/news/port.svg" alt="" loading="lazy">
+              <span class="tag tag--solid tag--world">Dunyo</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="view.html">Markaziy Osiyo davlatlari transport yo'lagini kengaytirishga kelishdi</a></h3>
+              <div class="meta">
+                <time class="meta__date">30.10.2026</time>
+                <span class="meta__views">6 312</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__media">
+              <img src="img/news/education.svg" alt="" loading="lazy">
+              <span class="tag tag--solid tag--society">Jamiyat</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="view.html">Oliy ta'limga qabul: hujjat topshirish to'liq onlayn tarzda o'tkaziladi</a></h3>
+              <div class="meta">
+                <time class="meta__date">29.10.2026</time>
+                <span class="meta__views">5 770</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Reklama: NeoCoder (telefonda kvadrat banner ko'rsatiladi) -->
+      <a href="https://neocoder.netlify.app" class="ad ad--wide" target="_blank" rel="noopener sponsored">
+        <picture>
+          <source media="(max-width: 768px)" srcset="img/ads/neocoder-side.svg">
+          <img src="img/ads/neocoder-wide.svg" alt="NeoCoder — barmoqlaringizni tezlashtiring" loading="lazy">
+        </picture>
+      </a>
+      <div class="layout">
+        <div>
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title" style="--tag: var(--c-incident)">Hodisalar</h2>
+              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="split">
+              <article class="card card--lg">
+                <div class="card__media">
+                  <img src="img/news/incident.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--incident">Hodisalar</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Kuchli shamol sababli poytaxtning ayrim hududlarida elektr ta'minoti uzildi</a></h3>
+                  <p class="card__excerpt">Avariya-tiklash brigadalari tun davomida ishladi, ertalabga qadar ta'minot to'liq tiklandi.</p>
+                  <div class="meta">
+                    <time class="meta__date">31.10.2026</time>
+                    <span class="meta__views">12 480</span>
+                    <span class="meta__comments">17</span>
+                  </div>
+                </div>
+              </article>
+              <div class="stack">
+                <article class="card card--row">
+                  <div class="card__media">
+                    <img src="img/news/road.svg" alt="" loading="lazy">
+                  </div>
+                  <div class="card__body">
+                    <span class="tag tag--incident">Hodisalar</span>
+                    <h3 class="card__title"><a href="view.html">Tungi reydlarda 300 dan ortiq yo'l harakati qoidabuzarligi aniqlandi</a></h3>
+                    <div class="meta">
+                      <time class="meta__date">30.10.2026</time>
+                    </div>
+                  </div>
+                </article>
+                <article class="card card--row">
+                  <div class="card__media">
+                    <img src="img/news/city.svg" alt="" loading="lazy">
+                  </div>
+                  <div class="card__body">
+                    <span class="tag tag--society">Jamiyat</span>
+                    <h3 class="card__title"><a href="view.html">Poytaxtda 40 ta yangi bolalar maydonchasi va sport hududi barpo etildi</a></h3>
+                    <div class="meta">
+                      <time class="meta__date">30.10.2026</time>
+                    </div>
+                  </div>
+                </article>
+                <article class="card card--row">
+                  <div class="card__media">
+                    <img src="img/news/bazaar.svg" alt="" loading="lazy">
+                  </div>
+                  <div class="card__body">
+                    <span class="tag tag--economy">Iqtisodiyot</span>
+                    <h3 class="card__title"><a href="view.html">Chorsu bozori rekonstruksiyadan so'ng yangi qiyofada ochildi</a></h3>
+                    <div class="meta">
+                      <time class="meta__date">29.10.2026</time>
+                    </div>
+                  </div>
+                </article>
+                <article class="card card--row">
+                  <div class="card__media">
+                    <img src="img/news/health.svg" alt="" loading="lazy">
+                  </div>
+                  <div class="card__body">
+                    <span class="tag tag--society">Jamiyat</span>
+                    <h3 class="card__title"><a href="view.html">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></h3>
+                    <div class="meta">
+                      <time class="meta__date">29.10.2026</time>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title" style="--tag: var(--c-politics)">Siyosat</h2>
+              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="grid grid--2">
+              <article class="card">
+                <div class="card__media">
+                  <img src="img/news/politics.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--politics">Siyosat</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Parlamentda raqamli xizmatlar to'g'risidagi qonun loyihasi muhokama qilindi</a></h3>
+                  <p class="card__excerpt">Loyiha davlat xizmatlarini to'liq onlayn ko'rsatish, shaxsiy ma'lumotlarni himoya qilish va elektron imzodan foydalanish tartibini belgilaydi.</p>
+                  <div class="meta">
+                    <time class="meta__date">31.10.2026</time>
+                    <span class="meta__views">12 480</span>
+                    <span class="meta__comments">32</span>
+                  </div>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__media">
+                  <img src="img/news/vote.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--politics">Siyosat</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Mahalliy kengashlarga saylovlar jadvali e'lon qilindi</a></h3>
+                  <p class="card__excerpt">Markaziy saylov komissiyasi nomzodlarni ro'yxatga olish va saylovoldi tashviqoti muddatlarini tasdiqladi.</p>
+                  <div class="meta">
+                    <time class="meta__date">30.10.2026</time>
+                    <span class="meta__views">8 905</span>
+                    <span class="meta__comments">9</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="grid grid--2" style="margin-top: 24px">
+              <article class="card card--row">
+                <div class="card__media">
+                  <img src="img/news/world.svg" alt="" loading="lazy">
+                </div>
+                <div class="card__body">
+                  <span class="tag tag--world">Dunyo</span>
+                  <h3 class="card__title"><a href="view.html">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></h3>
+                  <div class="meta">
+                    <time class="meta__date">30.10.2026</time>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--row">
+                <div class="card__media">
+                  <img src="img/news/education.svg" alt="" loading="lazy">
+                </div>
+                <div class="card__body">
+                  <span class="tag tag--society">Jamiyat</span>
+                  <h3 class="card__title"><a href="view.html">Oliy ta'limga qabul: hujjat topshirish to'liq onlayn tarzda o'tkaziladi</a></h3>
+                  <div class="meta">
+                    <time class="meta__date">29.10.2026</time>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--row">
+                <div class="card__media">
+                  <img src="img/news/port.svg" alt="" loading="lazy">
+                </div>
+                <div class="card__body">
+                  <span class="tag tag--world">Dunyo</span>
+                  <h3 class="card__title"><a href="view.html">Markaziy Osiyo davlatlari transport yo'lagini kengaytirishga kelishdi</a></h3>
+                  <div class="meta">
+                    <time class="meta__date">29.10.2026</time>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--row">
+                <div class="card__media">
+                  <img src="img/news/economy.svg" alt="" loading="lazy">
+                </div>
+                <div class="card__body">
+                  <span class="tag tag--economy">Iqtisodiyot</span>
+                  <h3 class="card__title"><a href="view.html">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></h3>
+                  <div class="meta">
+                    <time class="meta__date">28.10.2026</time>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <div class="sidebar">
+          <section class="widget">
+            <h3 class="widget__title">Kolumnistlar <a href="category.html" class="section-link">Barchasi</a></h3>
+            <ul class="authors">
+              <li>
+                <a href="category.html" class="author">
+                  <img src="img/avatars/avatar-1.svg" alt="Jasur Karimov" loading="lazy">
+                  <span>
+                    <span class="author__name">Jasur Karimov</span>
+                    <span class="author__role">Iqtisodchi, moliya bozorlari tahlilchisi</span>
+                    <span class="author__quote">«Inflyatsiya kutilmalari qanday shakllanadi?»</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="category.html" class="author">
+                  <img src="img/avatars/avatar-4.svg" alt="Malika Rahimova" loading="lazy">
+                  <span>
+                    <span class="author__name">Malika Rahimova</span>
+                    <span class="author__role">Madaniyatshunos, san'atshunoslik nomzodi</span>
+                    <span class="author__quote">«Hunarmandchilik — tirik meros»</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="category.html" class="author">
+                  <img src="img/avatars/avatar-3.svg" alt="Bobur Toshpo'latov" loading="lazy">
+                  <span>
+                    <span class="author__name">Bobur Toshpo'latov</span>
+                    <span class="author__role">Sport sharhlovchisi</span>
+                    <span class="author__quote">«Terma jamoaning yangi taktikasi haqida»</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="category.html" class="author">
+                  <img src="img/avatars/avatar-6.svg" alt="Dilnoza Yusupova" loading="lazy">
+                  <span>
+                    <span class="author__name">Dilnoza Yusupova</span>
+                    <span class="author__role">Ta'lim sohasi ekspert</span>
+                    <span class="author__quote">«Maktab o'quvchisi uchun raqamli savodxonlik»</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="category.html" class="author">
+                  <img src="img/avatars/avatar-7.svg" alt="Akmal Ergashev" loading="lazy">
+                  <span>
+                    <span class="author__name">Akmal Ergashev</span>
+                    <span class="author__role">IT-mutaxassis, startap asoschisi</span>
+                    <span class="author__quote">«Sun'iy intellekt va mehnat bozori»</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="subscribe">
+            <h3 class="subscribe__title">Kunning asosiy yangiliklari pochtangizda</h3>
+            <p>Har kuni ertalab soat 8:00 da eng muhim 5 ta xabarni yuboramiz. Spam yo'q.</p>
+            <form action="#" method="post">
+              <input type="email" name="email" class="input" placeholder="Email manzilingiz" required>
+              <button type="submit" class="btn btn--block">Obuna bo'lish</button>
+            </form>
+          </section>
+          <!-- Reklama: NeoCoder -->
+          <a href="https://neocoder.netlify.app" class="ad" target="_blank" rel="noopener sponsored">
+            <img src="img/ads/neocoder-side.svg" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Madaniyat lentasi -->
+    <section class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" style="--tag: var(--c-culture)">Madaniyat</h2>
+          <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="mosaic">
+          <article class="card card--overlay card--xl">
+            <div class="card__media">
+              <img src="img/news/culture-theatre.svg" alt="">
+            </div>
+            <div class="card__body">
+              <span class="tag tag--solid tag--culture">Madaniyat</span>
+              <h3 class="card__title"><a href="view.html">Milliy teatrda yangi mavsum premyerasi: «Kecha va kunduz» sahnada</a></h3>
+              <p class="card__excerpt">Spektakl rejissyori klassik asarni zamonaviy sahna tili va jonli musiqa bilan qayta talqin qildi.</p>
+              <div class="meta">
+                <time class="meta__date">31.10.2026</time>
+                <span class="meta__views">12 480</span>
+                <span class="meta__comments">21</span>
+              </div>
+            </div>
+          </article>
+          <article class="card card--overlay">
+            <div class="card__media">
+              <img src="img/news/culture-ikat.svg" alt="">
+            </div>
+            <div class="card__body">
+              <span class="tag tag--solid tag--culture">Madaniyat</span>
+              <h3 class="card__title"><a href="view.html">Marg'ilon ustalari ikat matolarini xalqaro ko'rgazmada namoyish etdi</a></h3>
+              <div class="meta">
+                <time class="meta__date">30.10.2026</time>
+                <span class="meta__views">8 905</span>
+              </div>
+            </div>
+          </article>
+          <article class="card card--overlay">
+            <div class="card__media">
+              <img src="img/news/music.svg" alt="">
+            </div>
+            <div class="card__body">
+              <span class="tag tag--solid tag--culture">Madaniyat</span>
+              <h3 class="card__title"><a href="view.html">Dutor ijrochilari tanlovida 12 viloyatdan 80 nafar ishtirokchi bellashdi</a></h3>
+              <div class="meta">
+                <time class="meta__date">30.10.2026</time>
+                <span class="meta__views">6 312</span>
+              </div>
+            </div>
+          </article>
+          <article class="card card--overlay">
+            <div class="card__media">
+              <img src="img/news/bazaar.svg" alt="">
+            </div>
+            <div class="card__body">
+              <span class="tag tag--solid tag--culture">Madaniyat</span>
+              <h3 class="card__title"><a href="view.html">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a></h3>
+              <div class="meta">
+                <time class="meta__date">29.10.2026</time>
+                <span class="meta__views">5 770</span>
+              </div>
+            </div>
+          </article>
+          <article class="card card--overlay">
+            <div class="card__media">
+              <img src="img/news/mountains.svg" alt="">
+            </div>
+            <div class="card__body">
+              <span class="tag tag--solid tag--sport">Sport</span>
+              <h3 class="card__title"><a href="view.html">Chimyonda qishki mavsum oldidan yangi kanat yo'li sinovdan o'tkazildi</a></h3>
+              <div class="meta">
+                <time class="meta__date">29.10.2026</time>
+                <span class="meta__views">4 118</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="layout">
+        <div>
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title" style="--tag: var(--c-society)">Jamiyat</h2>
+              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="grid grid--3">
+              <article class="card">
+                <div class="card__media">
+                  <img src="img/news/society.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--society">Jamiyat</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Ko'ngillilar harakati: 5 mingdan ortiq yoshlar ekologik aksiyaga qo'shildi</a></h3>
+                  <p class="card__excerpt">Aksiya davomida 12 ta shaharda bog'lar tozalandi va 40 mingdan ortiq ko'chat o'tqazildi.</p>
+                  <div class="meta">
+                    <time class="meta__date">31.10.2026</time>
+                    <span class="meta__views">12 480</span>
+                  </div>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__media">
+                  <img src="img/news/health.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--society">Jamiyat</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></h3>
+                  <p class="card__excerpt">Poliklinikalar zamonaviy diagnostika uskunalari bilan jihozlangan va kuniga 300 nafargacha bemorni qabul qila oladi.</p>
+                  <div class="meta">
+                    <time class="meta__date">30.10.2026</time>
+                    <span class="meta__views">8 905</span>
+                  </div>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__media">
+                  <img src="img/news/city.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--society">Jamiyat</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Poytaxtda 40 ta yangi bolalar maydonchasi va sport hududi barpo etildi</a></h3>
+                  <p class="card__excerpt">Maydonchalar inklyuziv jihozlar bilan ta'minlangan bo'lib, ular imkoniyati cheklangan bolalar uchun ham qulay.</p>
+                  <div class="meta">
+                    <time class="meta__date">30.10.2026</time>
+                    <span class="meta__views">6 312</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title" style="--tag: var(--c-economy)">Iqtisodiyot</h2>
+              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="split">
+              <article class="card card--overlay card--xl">
+                <div class="card__media">
+                  <img src="img/news/economy.svg" alt="">
+                </div>
+                <div class="card__body">
+                  <span class="tag tag--solid tag--economy">Iqtisodiyot</span>
+                  <h3 class="card__title"><a href="view.html">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></h3>
+                  <p class="card__excerpt">Dastur doirasida tadbirkorlar 3 yilgacha muddatga, garovsiz va pasaytirilgan foiz stavkasida mablag' olishi mumkin bo'ladi.</p>
+                  <div class="meta">
+                    <time class="meta__date">31.10.2026</time>
+                    <span class="meta__views">12 480</span>
+                    <span class="meta__comments">12</span>
+                  </div>
+                </div>
+              </article>
+              <div class="stack">
+                <article class="card card--row">
+                  <div class="card__media">
+                    <img src="img/news/bazaar.svg" alt="" loading="lazy">
+                  </div>
+                  <div class="card__body">
+                    <span class="tag tag--economy">Iqtisodiyot</span>
+                    <h3 class="card__title"><a href="view.html">Chorsu bozori rekonstruksiyadan so'ng yangi qiyofada ochildi</a></h3>
+                    <div class="meta">
+                      <time class="meta__date">30.10.2026</time>
+                    </div>
+                  </div>
+                </article>
+                <article class="card card--row">
+                  <div class="card__media">
+                    <img src="img/news/solar.svg" alt="" loading="lazy">
+                  </div>
+                  <div class="card__body">
+                    <span class="tag tag--economy">Iqtisodiyot</span>
+                    <h3 class="card__title"><a href="view.html">Navoiy viloyatida 500 MVt quvvatli quyosh elektr stansiyasi ishga tushdi</a></h3>
+                    <div class="meta">
+                      <time class="meta__date">30.10.2026</time>
+                    </div>
+                  </div>
+                </article>
+                <article class="card card--row">
+                  <div class="card__media">
+                    <img src="img/news/cotton.svg" alt="" loading="lazy">
+                  </div>
+                  <div class="card__body">
+                    <span class="tag tag--economy">Iqtisodiyot</span>
+                    <h3 class="card__title"><a href="view.html">Fermerlar uchun tomchilatib sug'orish tizimlariga subsidiya ajratiladi</a></h3>
+                    <div class="meta">
+                      <time class="meta__date">29.10.2026</time>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title" style="--tag: var(--c-world)">Dunyo</h2>
+              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="grid grid--2">
+              <article class="card">
+                <div class="card__media">
+                  <img src="img/news/world.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--world">Dunyo</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></h3>
+                  <p class="card__excerpt">Sammit ishtirokchilari 2035-yilgacha chiqindilarni qisqartirish bo'yicha yangi maqsadlarni kelishib olishga harakat qilmoqda.</p>
+                  <div class="meta">
+                    <time class="meta__date">31.10.2026</time>
+                    <span class="meta__views">12 480</span>
+                  </div>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__media">
+                  <img src="img/news/port.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--world">Dunyo</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Markaziy Osiyo davlatlari transport yo'lagini kengaytirishga kelishdi</a></h3>
+                  <p class="card__excerpt">Yangi yo'lak yuk tashish muddatini qariyb ikki baravarga qisqartirishi kutilmoqda.</p>
+                  <div class="meta">
+                    <time class="meta__date">30.10.2026</time>
+                    <span class="meta__views">8 905</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="more-wrap">
+              <a href="category.html" class="btn btn--ghost">Ko'proq yangiliklar <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </section>
+        </div>
+        <div class="sidebar">
+          <section class="weather">
+            <div class="weather__top">
+              <div>
+                <div class="weather__city">Toshkent</div>
+                <div class="weather__date">Shanba, 31 oktabr</div>
+              </div>
+              <select class="select" aria-label="Shaharni tanlang">
+                <option>Toshkent</option>
+                <option>Samarqand</option>
+                <option>Buxoro</option>
+                <option>Namangan</option>
+              </select>
+            </div>
+            <div class="weather__now">
+              <img src="img/weather/cloud-sun.svg" alt="">
+              <div>
+                <div class="weather__temp">+18°</div>
+                <div class="weather__desc">Qisman bulutli · Shamol 4 m/s</div>
+              </div>
+            </div>
+            <ul class="weather__days">
+              <li>Yak<img src="img/weather/sun.svg" alt=""><b>+20°</b></li>
+              <li>Du<img src="img/weather/cloud.svg" alt=""><b>+16°</b></li>
+              <li>Se<img src="img/weather/rain.svg" alt=""><b>+12°</b></li>
+              <li>Chor<img src="img/weather/cloud-sun.svg" alt=""><b>+15°</b></li>
+            </ul>
+          </section>
+          <section class="widget">
+            <h3 class="widget__title">Valyuta kurslari <span class="meta">MB, bugun</span></h3>
+            <table class="rates-table">
+              <thead>
+                <tr><th>Valyuta</th><th>Kurs</th><th>O'zgarish</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="cur"><span class="flag">$</span> USD</span></td><td>12 785,40</td><td class="up">+14,20</td></tr>
+                <tr><td><span class="cur"><span class="flag">€</span> EUR</span></td><td>13 912,06</td><td class="down">−8,35</td></tr>
+                <tr><td><span class="cur"><span class="flag">₽</span> RUB</span></td><td>158,72</td><td class="up">+0,41</td></tr>
+                <tr><td><span class="cur"><span class="flag">£</span> GBP</span></td><td>16 540,18</td><td class="down">−21,10</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="widget">
+            <h3 class="widget__title">Texnologiya <a href="category.html" class="section-link">Barchasi</a></h3>
+            <div class="stack">
+              <article class="card">
+                <div class="card__media">
+                  <img src="img/news/tech.svg" alt="" loading="lazy">
+                  <span class="tag tag--solid tag--tech">Texnologiya</span>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href="view.html">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></h3>
+                  <div class="meta">
+                    <time class="meta__date">31.10.2026</time>
+                    <span class="meta__views">12 480</span>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--row">
+                <div class="card__media">
+                  <img src="img/news/train.svg" alt="" loading="lazy">
+                </div>
+                <div class="card__body">
+                  <span class="tag tag--tech">Texnologiya</span>
+                  <h3 class="card__title"><a href="view.html">Toshkent–Samarqand yo'nalishida yangi tezyurar poyezd qatnovi boshlandi</a></h3>
+                  <div class="meta">
+                    <time class="meta__date">30.10.2026</time>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="widget slider" data-slider>
+            <h3 class="widget__title">
+              Fotoreportaj
+              <span class="slider__nav">
+                <button type="button" class="slider__btn" data-prev aria-label="Oldingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button type="button" class="slider__btn" data-next aria-label="Keyingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </span>
+            </h3>
+            <div class="slider__track">
+              <figure class="photo-slide">
+                <img src="img/news/culture-ikat.svg" alt="" loading="lazy">
+                <span class="count"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg> 24 ta surat</span>
+                <figcaption><a href="view.html">Marg'ilon atlasi: ustalar ish jarayonidan lavhalar</a></figcaption>
+              </figure>
+              <figure class="photo-slide">
+                <img src="img/news/mountains.svg" alt="" loading="lazy">
+                <span class="count"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg> 18 ta surat</span>
+                <figcaption><a href="view.html">Chimyon tog'larida birinchi qor</a></figcaption>
+              </figure>
+              <figure class="photo-slide">
+                <img src="img/news/bazaar.svg" alt="" loading="lazy">
+                <span class="count"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg> 32 ta surat</span>
+                <figcaption><a href="view.html">Kechki Buxoro: festival kunlaridan suratlar</a></figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a href="index.html" class="logo"><span class="logo__mark">1</span><span>news<small>.uz</small></span></a>
+          <p>1news.uz — O'zbekiston va dunyodagi ijtimoiy-siyosiy, iqtisodiy, madaniy va sport hayotini yorituvchi internet-nashr.</p>
+          <div class="social">
+            <a href="#" aria-label="Telegram"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 9-8.1c.4-.3-.1-.5-.6-.2L6.5 13.2 1.7 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="#" aria-label="Youtube"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a>
+            <a href="#" aria-label="X"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L.9 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.5z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__title">Bo'limlar</h4>
+          <ul class="footer__links">
+            <li><a href="category.html">Iqtisodiyot</a></li>
+            <li><a href="category.html">Siyosat</a></li>
+            <li><a href="category.html">Jamiyat</a></li>
+            <li><a href="category.html">Madaniyat</a></li>
+            <li><a href="category.html">Sport</a></li>
+            <li><a href="category.html">Dunyo</a></li>
+            <li><a href="category.html">Texnologiya</a></li>
+            <li><a href="category.html">Hodisalar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__title">Nashr haqida</h4>
+          <ul class="footer__links">
+            <li><a href="contact.html">Biz haqimizda</a></li>
+            <li><a href="contact.html">Tahririyat</a></li>
+            <li><a href="contact.html">Reklama</a></li>
+            <li><a href="contact.html">Vakansiyalar</a></li>
+            <li><a href="contact.html">Aloqa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__title">Mobil ilovalar</h4>
+          <div class="apps">
+            <a href="#" class="app-btn"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.3 3-2.5 1-1.4 1.4-2.8 1.4-2.8s-2.4-1-2.4-4.2zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small>Yuklab oling</small><b>App Store</b></span></a>
+            <a href="#" class="app-btn"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2 13.5 12l-9.9 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2zm11 8.7L5.4 1.6l11.5 6.6zm2.9 1.1 3.1 1.8c.8.5.8 1.7 0 2.2l-3.2 1.8L14.6 12zM5.4 22.4l9.2-9.3 2.3 2.3z"/></svg><span><small>Mavjud</small><b>Google Play</b></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p><span class="age">16+</span>© 2017–2026 1news.uz. Materiallardan foydalanilganda havola majburiy.</p>
+        <nav>
+          <a href="#">Maxfiylik siyosati</a>
+          <a href="#">Foydalanish shartlari</a>
+          <a href="contact.html">Aloqa</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" aria-label="Yuqoriga"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
