@@ -1,6 +1,0 @@
-
-
-def index(re): ...
-
-def category(): ...
-
