@@ -33,7 +33,7 @@ class Category(models.Model):
         verbose_name_plural = '1. Kategoriyalar'
 
 
-class New(models.Model):
+class News(models.Model):
     title = models.CharField(max_length=255)
     short_desc = models.TextField()
     description = models.TextField()
