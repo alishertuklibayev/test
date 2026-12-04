@@ -5,10 +5,6 @@ from django.utils.text import slugify
 
 # Create your models here.
 
-
-
-
-
 class Category(models.Model):
     name = models.CharField(max_length=55)
     slug = models.SlugField(max_length=55, null=True, blank=True, editable=False)
