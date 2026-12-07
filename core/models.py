@@ -198,3 +198,22 @@ class News(models.Model):
 
     def __str__(self):
         return self.title
+
+
+    def increase_view(self):
+        self.views+=1
+        self.save()
+
+
+class Comment(models.Model):
+    new=models.ForeignKey(News,on_delete=models.CASCADE)
+    user=models.CharField(max_length=55)
+    message=models.TextField()
+    created=models.DateTimeField(auto_now_add=True)
+    parent=models.ForeignKey('self',related_name='subc',on_delete=models.CASCADE,null=True,blank=True)
+    is_sub=models.BooleanField(default=False,null=True,blank=True)
+
+    def save(self,*args,**kwargs):
+        if self.parent:
+            self.is_sub=True
+        return super(Comment,self).save(*args,**kwargs)

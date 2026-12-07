@@ -23,7 +23,6 @@ def contact(request):
         name = request.POST.get('name')
         email = request.POST.get('email')
         message = request.POST.get('message')
-        # Bu yerda saqlash yoki emailga yuborish mumkin
         return redirect('contact')
     ctx = {}
     return render(request, 'contact.html', ctx)
