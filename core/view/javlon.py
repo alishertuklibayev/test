@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect
-from core.models import News,Comment
+from core.models import New,Comment
 
 def view(request,pk):
-    one_new=News.objects.filter(id=pk).first()
+    one_new=New.objects.filter(id=pk).first()
     if not one_new:
         return redirect('home')
     one_new.increase_view()

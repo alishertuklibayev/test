@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, News
+from .models import Category, New
 
 
 @admin.register(Category)
@@ -8,7 +8,7 @@ class CategoryAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('name',)}
 
 
-@admin.register(News)
+@admin.register(New)
 class NewsAdmin(admin.ModelAdmin):
     list_display = ('title', 'category', 'author', 'created_at', 'is_published')
     list_filter = ('category', 'is_published', 'created_at')

@@ -1,13 +1,13 @@
 from django.shortcuts import render, redirect
 from django.db.models import Q
-from core.models import News
+from core.models import New
 
 
 def search(request):
     query = request.GET.get('q', '').strip()
-    news = News.objects.none()
+    news = New.objects.none()
     if query:
-        news = News.objects.filter(
+        news = New.objects.filter(
             Q(title__icontains=query) | Q(content__icontains=query),
             is_published=True,
         )

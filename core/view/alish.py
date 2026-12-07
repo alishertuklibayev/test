@@ -1,13 +1,13 @@
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
 
-from core.models import Category, News
+from core.models import Category, New
 
 
 def index(request):
     """Bosh sahifaga chop etilgan yangiliklar va kategoriyalarni yuboradi."""
     news_list = (
-        News.objects
+        New.objects
         .filter(is_published=True)
         .select_related("category", "author")
         .order_by("-created_at")
@@ -20,8 +20,8 @@ def index(request):
         "featured_news": featured_news,
         "latest_news": news_list[:10],
         "other_news": (
-            news_list.exclude(pk=featured_news.pk)[:8]
-            if featured_news else News.objects.none()
+            news_list.exclude(pk=featured_new.pk)[:8]
+            if featured_news else New.objects.none()
         ),
         "popular_news": news_list.order_by("-views", "-created_at")[:5],
         "news_count": news_list.count(),
@@ -46,13 +46,13 @@ def category(request):
 
     if selected_category:
         category_news = (
-            News.objects
+            New.objects
             .filter(is_published=True, category=selected_category)
             .select_related("category", "author")
             .order_by("-created_at")
         )
     else:
-        category_news = News.objects.none()
+        category_news = New.objects.none()
 
     paginator = Paginator(category_news, 8)
     page_obj = paginator.get_page(request.GET.get("page"))
