@@ -1,31 +1,11 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aloqa — 1news.uz</title>
-  <meta name="description" content="1news.uz tahririyati bilan bog'lanish.">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+{% extends 'base.html' %}
+{% load static %}
 
-  <!-- Shriftlar -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+{% block title %}Aloqa — 1news.uz{% endblock %}
+{% block description %}1news.uz tahririyati bilan bog'lanish.{% endblock %}
 
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- Tanlangan mavzuni (tungi/kunduzgi) sahifa chizilishidan oldin qo'llash -->
-  <script>
-    try {
-      var t = localStorage.getItem('theme');
-      if (t) document.documentElement.setAttribute('data-theme', t);
-      else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
-    } catch (e) {}
-  </script>
-</head>
-<body>
-
-  <!-- ===================== TOPBAR ===================== -->
+{% block content %}
+<!-- ===================== TOPBAR ===================== -->
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__left">
@@ -159,11 +139,11 @@
           </div>
 
           <div class="map">
-            <img src="img/map.svg" alt="Tahririyat joylashuvi xaritada">
+            <img src="{% static 'img/map.svg' %}" alt="Tahririyat joylashuvi xaritada">
             <div class="map__pin"><b>1news.uz tahririyati</b>Erkinlik ko'chasi, 108</div>
           </div>
           <figure class="office">
-            <img src="img/office.svg" alt="Tahririyat ofisi" loading="lazy">
+            <img src="{% static 'img/office.svg' %}" alt="Tahririyat ofisi" loading="lazy">
           </figure>
         </div>
 
@@ -256,6 +236,4 @@
 
   <button type="button" class="to-top" aria-label="Yuqoriga"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-  <script src="js/main.js"></script>
-</body>
-</html>
+{% endblock %}

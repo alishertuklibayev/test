@@ -1,31 +1,11 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jamiyat — 1news.uz</title>
-  <meta name="description" content="Jamiyat bo'limidagi so'nggi yangiliklar.">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+{% extends 'base.html' %}
+{% load static %}
 
-  <!-- Shriftlar -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+{% block title %}Jamiyat — 1news.uz{% endblock %}
+{% block description %}Jamiyat bo'limidagi so'nggi yangiliklar.{% endblock %}
 
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- Tanlangan mavzuni (tungi/kunduzgi) sahifa chizilishidan oldin qo'llash -->
-  <script>
-    try {
-      var t = localStorage.getItem('theme');
-      if (t) document.documentElement.setAttribute('data-theme', t);
-      else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
-    } catch (e) {}
-  </script>
-</head>
-<body>
-
-  <!-- ===================== TOPBAR ===================== -->
+{% block content %}
+<!-- ===================== TOPBAR ===================== -->
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__left">
@@ -151,7 +131,7 @@
 
           <article class="card card--overlay card--xl" style="min-height: 460px; margin-bottom: 24px">
             <div class="card__media">
-              <img src="img/news/society.svg" alt="">
+              <img src="{% static 'img/news/society.svg' %}" alt="">
             </div>
             <div class="card__body">
               <span class="tag tag--solid tag--society">Jamiyat</span>
@@ -168,7 +148,7 @@
           <div class="grid grid--2" style="margin-bottom: 24px">
             <article class="card">
               <div class="card__media">
-                <img src="img/news/education.svg" alt="" loading="lazy">
+                <img src="{% static 'img/news/education.svg' %}" alt="" loading="lazy">
                 <span class="tag tag--solid tag--society">Jamiyat</span>
               </div>
               <div class="card__body">
@@ -183,7 +163,7 @@
             </article>
             <article class="card">
               <div class="card__media">
-                <img src="img/news/health.svg" alt="" loading="lazy">
+                <img src="{% static 'img/news/health.svg' %}" alt="" loading="lazy">
                 <span class="tag tag--solid tag--society">Jamiyat</span>
               </div>
               <div class="card__body">
@@ -201,7 +181,7 @@
           <div class="list-cards">
             <article class="list-card">
               <div class="card__media">
-                <img src="img/news/city.svg" alt="" loading="lazy">
+                <img src="{% static 'img/news/city.svg' %}" alt="" loading="lazy">
               </div>
               <div class="card__body">
                 <span class="tag tag--society">Jamiyat</span>
@@ -216,7 +196,7 @@
             </article>
             <article class="list-card">
               <div class="card__media">
-                <img src="img/news/bazaar.svg" alt="" loading="lazy">
+                <img src="{% static 'img/news/bazaar.svg' %}" alt="" loading="lazy">
               </div>
               <div class="card__body">
                 <span class="tag tag--economy">Iqtisodiyot</span>
@@ -231,7 +211,7 @@
             </article>
             <article class="list-card">
               <div class="card__media">
-                <img src="img/news/train.svg" alt="" loading="lazy">
+                <img src="{% static 'img/news/train.svg' %}" alt="" loading="lazy">
               </div>
               <div class="card__body">
                 <span class="tag tag--tech">Texnologiya</span>
@@ -246,7 +226,7 @@
             </article>
             <article class="list-card">
               <div class="card__media">
-                <img src="img/news/road.svg" alt="" loading="lazy">
+                <img src="{% static 'img/news/road.svg' %}" alt="" loading="lazy">
               </div>
               <div class="card__body">
                 <span class="tag tag--incident">Hodisalar</span>
@@ -261,7 +241,7 @@
             </article>
             <article class="list-card">
               <div class="card__media">
-                <img src="img/news/cotton.svg" alt="" loading="lazy">
+                <img src="{% static 'img/news/cotton.svg' %}" alt="" loading="lazy">
               </div>
               <div class="card__body">
                 <span class="tag tag--economy">Iqtisodiyot</span>
@@ -363,7 +343,7 @@
           </section>
           <!-- Reklama: NeoCoder -->
           <a href="https://neocoder.netlify.app" class="ad" target="_blank" rel="noopener sponsored">
-            <img src="img/ads/neocoder-side.svg" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
+            <img src="{% static 'img/ads/neocoder-side.svg' %}" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
           </a>
         </div>
       </div>
@@ -429,6 +409,5 @@
 
   <button type="button" class="to-top" aria-label="Yuqoriga"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-  <script src="js/main.js"></script>
-</body>
-</html>
+{% endblock %}
+

@@ -1,31 +1,11 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi — 1news.uz</title>
-  <meta name="description" content="Uch kun davom etadigan festivalda hunarmandlar ko'rgazmasi, folklor konsertlari va milliy taomlar sayli bo'lib o'tadi.">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+{% extends 'base.html' %}
+{% load static %}
 
-  <!-- Shriftlar -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+{% block title %}«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi — 1news.uz{% endblock %}
+{% block description %}Uch kun davom etadigan festivalda hunarmandlar ko'rgazmasi, folklor konsertlari va milliy taomlar sayli bo'lib o'tadi.{% endblock %}
 
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- Tanlangan mavzuni (tungi/kunduzgi) sahifa chizilishidan oldin qo'llash -->
-  <script>
-    try {
-      var t = localStorage.getItem('theme');
-      if (t) document.documentElement.setAttribute('data-theme', t);
-      else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
-    } catch (e) {}
-  </script>
-</head>
-<body>
-
-  <!-- ===================== TOPBAR ===================== -->
+{% block content %}
+<!-- ===================== TOPBAR ===================== -->
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__left">
@@ -140,7 +120,7 @@
               <p class="article__lead">Uch kun davom etadigan festivalda 30 dan ortiq mamlakatdan kelgan hunarmandlar, folklor jamoalari va oshpazlar ishtirok etmoqda. Tadbirga kirish barcha uchun bepul.</p>
               <div class="article__bar">
                 <div class="byline">
-                  <img src="img/avatars/avatar-4.svg" alt="">
+                  <img src="{% static 'img/avatars/avatar-4.svg' %}" alt="">
                   <div>
                     <b>Malika Rahimova</b>
                     <span>31.10.2026, 14:20 · 6 daqiqalik o'qish</span>
@@ -160,7 +140,7 @@
             </header>
 
             <figure class="article__cover">
-              <img src="img/news/bazaar.svg" alt="Buxorodagi festival maydoni">
+              <img src="{% static 'img/news/bazaar.svg' %}" alt="Buxorodagi festival maydoni">
               <figcaption>Festivalning ochilish marosimi tarixiy Labi hovuz majmuasi yonida bo'lib o'tdi. Illyustratsiya: 1news.uz</figcaption>
             </figure>
 
@@ -186,19 +166,19 @@
                 </div>
                 <div class="slider__track">
                   <figure>
-                    <img src="img/news/culture-ikat.svg" alt="Hunarmandlar ko'rgazmasi" loading="lazy">
+                    <img src="{% static 'img/news/culture-ikat.svg' %}" alt="Hunarmandlar ko'rgazmasi" loading="lazy">
                     <figcaption>Hunarmandlar ko'rgazmasi · 1 / 4</figcaption>
                   </figure>
                   <figure>
-                    <img src="img/news/music.svg" alt="Kechki folklor konserti" loading="lazy">
+                    <img src="{% static 'img/news/music.svg' %}" alt="Kechki folklor konserti" loading="lazy">
                     <figcaption>Kechki folklor konserti · 2 / 4</figcaption>
                   </figure>
                   <figure>
-                    <img src="img/news/culture-theatre.svg" alt="Yoshlar teatri chiqishi" loading="lazy">
+                    <img src="{% static 'img/news/culture-theatre.svg' %}" alt="Yoshlar teatri chiqishi" loading="lazy">
                     <figcaption>Yoshlar teatri chiqishi · 3 / 4</figcaption>
                   </figure>
                   <figure>
-                    <img src="img/news/bazaar.svg" alt="Ark qal'asi yonidagi asosiy sahna" loading="lazy">
+                    <img src="{% static 'img/news/bazaar.svg' %}" alt="Ark qal'asi yonidagi asosiy sahna" loading="lazy">
                     <figcaption>Ark qal'asi yonidagi asosiy sahna · 4 / 4</figcaption>
                   </figure>
                 </div>
@@ -238,7 +218,7 @@
           <section class="comments" id="comments">
             <h2 class="comments__title">Izohlar <span>48</span></h2>
             <div class="comment">
-              <img src="img/avatars/avatar-2.svg" alt="">
+              <img src="{% static 'img/avatars/avatar-2.svg' %}" alt="">
               <div>
                 <div class="comment__head"><b>Nodira S.</b><time>2 soat oldin</time></div>
                 <p>Festival juda yaxshi tashkil qilingan ekan! O'tgan yili ham borgandik, bu yil hunarmandlar ko'rgazmasi ancha kengaygan.</p>
@@ -249,7 +229,7 @@
               </div>
               <div class="comment__replies">
                 <div class="comment">
-                  <img src="img/avatars/avatar-5.svg" alt="">
+                  <img src="{% static 'img/avatars/avatar-5.svg' %}" alt="">
                   <div>
                     <div class="comment__head"><b>Sardor M.</b><time>1 soat oldin</time></div>
                     <p>Qo'shilaman, ayniqsa kulolchilik ustaxonasi zo'r bo'libdi. Bolalar bilan borishni tavsiya qilaman.</p>
@@ -262,7 +242,7 @@
               </div>
             </div>
             <div class="comment">
-              <img src="img/avatars/avatar-8.svg" alt="">
+              <img src="{% static 'img/avatars/avatar-8.svg' %}" alt="">
               <div>
                 <div class="comment__head"><b>Aziz Q.</b><time>3 soat oldin</time></div>
                 <p>Chiptalarni qayerdan olish mumkin? Kechki konsertlar bepulmi yoki pullik?</p>
@@ -273,7 +253,7 @@
               </div>
               <div class="comment__replies">
                 <div class="comment">
-                  <img src="img/avatars/avatar-4.svg" alt="">
+                  <img src="{% static 'img/avatars/avatar-4.svg' %}" alt="">
                   <div>
                     <div class="comment__head"><b>1news.uz tahririyati</b><time>3 soat oldin</time></div>
                     <p>Assalomu alaykum! Barcha tadbirlarga kirish bepul, faqat kechki konsertlar uchun oldindan ro'yxatdan o'tish kerak.</p>
@@ -286,7 +266,7 @@
               </div>
             </div>
             <div class="comment">
-              <img src="img/avatars/avatar-6.svg" alt="">
+              <img src="{% static 'img/avatars/avatar-6.svg' %}" alt="">
               <div>
                 <div class="comment__head"><b>Gulnora T.</b><time>5 soat oldin</time></div>
                 <p>Buxoro haqiqatan ham bunday tadbirlar uchun eng mos shahar. Suratlar ajoyib chiqibdi!</p>
@@ -318,7 +298,7 @@
             <div class="grid grid--3">
               <article class="card">
                 <div class="card__media">
-                  <img src="img/news/culture-theatre.svg" alt="" loading="lazy">
+                  <img src="{% static 'img/news/culture-theatre.svg' %}" alt="" loading="lazy">
                   <span class="tag tag--solid tag--culture">Madaniyat</span>
                 </div>
                 <div class="card__body">
@@ -331,7 +311,7 @@
               </article>
               <article class="card">
                 <div class="card__media">
-                  <img src="img/news/culture-ikat.svg" alt="" loading="lazy">
+                  <img src="{% static 'img/news/culture-ikat.svg' %}" alt="" loading="lazy">
                   <span class="tag tag--solid tag--culture">Madaniyat</span>
                 </div>
                 <div class="card__body">
@@ -344,7 +324,7 @@
               </article>
               <article class="card">
                 <div class="card__media">
-                  <img src="img/news/music.svg" alt="" loading="lazy">
+                  <img src="{% static 'img/news/music.svg' %}" alt="" loading="lazy">
                   <span class="tag tag--solid tag--culture">Madaniyat</span>
                 </div>
                 <div class="card__body">
@@ -463,7 +443,7 @@
           </section>
           <!-- Reklama: NeoCoder -->
           <a href="https://neocoder.netlify.app" class="ad" target="_blank" rel="noopener sponsored">
-            <img src="img/ads/neocoder-side.svg" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
+            <img src="{% static 'img/ads/neocoder-side.svg' %}" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
           </a>
           <section class="subscribe">
             <h3 class="subscribe__title">Kunning asosiy yangiliklari pochtangizda</h3>
@@ -537,6 +517,5 @@
 
   <button type="button" class="to-top" aria-label="Yuqoriga"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-  <script src="js/main.js"></script>
-</body>
-</html>
+{% endblock %}
+
