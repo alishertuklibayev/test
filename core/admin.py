@@ -1,7 +1,7 @@
 from django.contrib import admin, messages
 from django.utils.html import format_html
 
-from .models import Category, New, NewImage, Comment, Subscribe, Contact
+from .models import Category, New, NewImage, Comment, Subscribe, Contact, TelegramAccount
 
 
 admin.site.site_header = "1news.uz — boshqaruv paneli"
@@ -166,11 +166,11 @@ class NewImageAdmin(admin.ModelAdmin):
 
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
-    list_display = ("user", "new", "message_preview", "created", "reply_status")
+    list_display = ("user", "author", "new", "message_preview", "created", "reply_status")
     list_filter = ("created",)
-    search_fields = ("user", "email", "message", "new__title")
+    search_fields = ("user", "author__username", "email", "message", "new__title")
     readonly_fields = ("created",)
-    list_select_related = ("new",)
+    list_select_related = ("new", "author")
     list_per_page = 30
     date_hierarchy = "created"
 
@@ -210,3 +210,12 @@ class ContactAdmin(admin.ModelAdmin):
             request, f"{updated} ta murojaat ko'rib chiqildi deb belgilandi.",
             messages.SUCCESS,
         )
+
+
+
+@admin.register(TelegramAccount)
+class TelegramAccountAdmin(admin.ModelAdmin):
+    list_display = ("user", "telegram_username", "chat_id", "linked_at")
+    search_fields = ("user__username", "telegram_username", "chat_id")
+    readonly_fields = ("user", "telegram_username", "chat_id", "first_name", "linked_at")
+    fields = readonly_fields

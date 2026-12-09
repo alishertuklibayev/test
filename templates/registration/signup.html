@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Ro'yxatdan o'tish — 1news.uz{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-card auth-card--wide">
+    <a href="{% url 'home' %}" class="logo auth-logo"><span class="logo__mark">1</span><span>news<small>.uz</small></span></a>
+    <p class="auth-eyebrow">1news.uz hamjamiyati</p>
+    <h1 class="auth-title">Yangi hisob yarating</h1>
+    <p class="auth-description">Ro'yxatdan o'ting va saytdan foydalanuvchi sifatida foydalaning.</p>
+    {% if messages %}<div class="auth-messages">{% for message in messages %}<div class="auth-message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="auth-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small class="auth-help">{{ field.help_text|striptags }}</small>{% endif %}
+          {% for error in field.errors %}<span class="auth-error">{{ error }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+      {% if form.non_field_errors %}<div class="auth-error">{{ form.non_field_errors }}</div>{% endif %}
+      <button type="submit" class="btn auth-submit">Ro'yxatdan o'tish</button>
+    </form>
+    <p class="auth-switch">Hisobingiz bormi? <a href="{% url 'login' %}">Kirish</a></p>
+    <a href="{% url 'home' %}" class="auth-back">← Bosh sahifaga qaytish</a>
+  </section>
+</main>
+{% endblock %}

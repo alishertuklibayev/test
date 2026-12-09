@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Shaxsiy kabinet — 1news.uz{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-card auth-card--wide">
+    <a href="{% url 'home' %}" class="logo auth-logo"><span class="logo__mark">1</span><span>news<small>.uz</small></span></a>
+    <p class="auth-eyebrow">Shaxsiy kabinet</p>
+    <h1 class="auth-title">Xush kelibsiz, {{ request.user.username }}!</h1>
+    <p class="auth-description">Hisobingiz ma'lumotlari va xavfsizlik sozlamalari.</p>
+
+    <div class="profile-details">
+      <div><span>Foydalanuvchi nomi</span><strong>{{ request.user.username }}</strong></div>
+      <div><span>Ro'yxatdan o'tgan sana</span><strong>{{ request.user.date_joined|date:"d.m.Y" }}</strong></div>
+    </div>
+
+    <section class="telegram-connect">
+      <h2>Telegram orqali OTP himoyasi</h2>
+      {% if telegram_account %}
+        <p class="telegram-status telegram-status--ok">✓ Telegram ulangan{% if telegram_account.telegram_username %}: @{{ telegram_account.telegram_username }}{% endif %}</p>
+        <p class="auth-description">Endi har safar login va parolingizni kiritganingizdan keyin 6 xonali kod shu Telegram chatga yuboriladi.</p>
+        {% if telegram_is_configured %}
+          <form method="post" action="{% url 'link_telegram' %}">
+            {% csrf_token %}
+            <button class="telegram-link-button" type="submit">Boshqa Telegram hisobini ulash</button>
+          </form>
+        {% endif %}
+      {% else %}
+        <p class="auth-description">Telegram botni ulang. Keyingi kirishlarda tasdiqlash kodi Telegram orqali yuboriladi.</p>
+        {% if telegram_is_configured %}
+          <form method="post" action="{% url 'link_telegram' %}">
+            {% csrf_token %}
+            <button class="btn auth-submit" type="submit">Telegramni ulash</button>
+          </form>
+        {% else %}
+          <p class="telegram-status telegram-status--off">Telegram bot tokeni hali sozlanmagan. Avval loyiha papkasidagi .env faylni to'ldirib, botni ishga tushiring.</p>
+        {% endif %}
+      {% endif %}
+    </section>
+
+    {% if messages %}<div class="auth-messages">{% for message in messages %}<div class="auth-message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    <a class="btn auth-submit auth-home-button" href="{% url 'home' %}">Bosh sahifaga o'tish</a>
+    <form method="post" action="{% url 'logout' %}" class="auth-logout">
+      {% csrf_token %}
+      <button type="submit" class="auth-logout-button">Hisobdan chiqish</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

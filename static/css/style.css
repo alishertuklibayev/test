@@ -1298,3 +1298,230 @@ textarea.input { height: auto; min-height: 150px; padding: 14px 18px; resize: ve
 .article-source { margin: 14px 0; padding: 10px 14px; color: var(--muted); background: var(--surface-2); border-radius: var(--radius-sm); font-size: 13px; }
 .article-source a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .ticker__list a { text-decoration: none; }
+
+
+/* ---------- Autentifikatsiya: kirish, ro'yxatdan o'tish, profil ---------- */
+.auth-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+.auth-nav__login,
+.auth-nav__user {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+}
+.auth-nav__signup {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+}
+.auth-nav__login:hover,
+.auth-nav__user:hover { border-color: var(--accent); color: var(--accent); }
+.auth-nav__signup:hover { filter: brightness(.94); }
+.auth-nav__form { margin: 0; }
+.auth-nav__logout {
+  padding: 6px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.auth-nav__logout:hover { color: var(--accent); }
+
+.auth-page {
+  min-height: calc(100vh - var(--header-h));
+  display: grid;
+  place-items: center;
+  padding: 56px 20px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(230, 57, 70, .09), transparent 28%),
+    var(--bg);
+}
+.auth-card {
+  width: min(100%, 460px);
+  padding: 38px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.auth-card--wide { width: min(100%, 540px); }
+.auth-logo { margin-bottom: 28px; }
+.auth-logo .logo__mark { width: 34px; height: 34px; font-size: 18px; }
+.auth-logo { font-size: 21px; }
+.auth-eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.auth-title { margin: 0 0 10px; font-size: clamp(25px, 4vw, 32px); }
+.auth-description { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+.auth-form { display: grid; gap: 17px; }
+.auth-field { display: grid; gap: 7px; }
+.auth-field label { font-size: 13px; font-weight: 700; }
+.auth-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  outline: none;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color .2s, box-shadow .2s;
+}
+.auth-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, .1);
+}
+.auth-help { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.auth-error { color: var(--accent); font-size: 12px; }
+.auth-submit {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 11px;
+  font-weight: 800;
+}
+.auth-switch { margin: 22px 0 10px; text-align: center; color: var(--muted); font-size: 13px; }
+.auth-switch a { color: var(--accent); font-weight: 800; }
+.auth-back { display: block; text-align: center; color: var(--muted); font-size: 12px; }
+.auth-back:hover { color: var(--accent); }
+.auth-messages { display: grid; gap: 8px; margin-bottom: 18px; }
+.auth-message { padding: 10px 12px; border-radius: 9px; background: var(--surface-2); font-size: 13px; }
+.auth-message.success { color: var(--c-economy); }
+.auth-message.error { color: var(--accent); }
+.profile-details {
+  display: grid;
+  gap: 0;
+  margin: 22px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.profile-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.profile-details > div:last-child { border-bottom: 0; }
+.profile-details span { color: var(--muted); }
+.profile-details strong { text-align: right; overflow-wrap: anywhere; }
+.auth-home-button { text-align: center; }
+.auth-logout { margin-top: 12px; text-align: center; }
+.auth-logout-button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.auth-logout-button:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 700px) {
+  .auth-nav { gap: 5px; font-size: 11px; }
+  .auth-nav__login, .auth-nav__user { min-height: 34px; padding: 0 9px; }
+  .auth-nav__signup { min-height: 34px; padding: 0 10px; }
+  .auth-nav__logout { padding: 5px; }
+  .auth-card { padding: 28px 22px; }
+  .profile-details > div { flex-direction: column; gap: 3px; }
+  .profile-details strong { text-align: left; }
+}
+
+
+.telegram-connect {
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+.telegram-connect h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.telegram-status {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.telegram-status--ok { color: var(--c-economy); }
+.telegram-status--off { color: var(--accent); font-weight: 500; }
+.telegram-link-button,
+.auth-resend-button {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+.telegram-link-button:hover,
+.auth-resend-button:hover { border-color: var(--accent); color: var(--accent); }
+.auth-resend { margin-top: 14px; text-align: center; }
+.otp-input {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: .35em;
+}
+
+
+.comment-login-prompt {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.comment-login-prompt p {
+  margin: 0 0 14px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.comment-login-prompt > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.comment-login-prompt .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.comment-login-prompt .btn--outline {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.comment-login-prompt .btn--outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

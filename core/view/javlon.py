@@ -1,6 +1,7 @@
+from django.contrib import messages
+from django.contrib.auth.views import redirect_to_login
 from django.db.models import F
 from django.shortcuts import get_object_or_404, redirect, render
-from django.contrib import messages
 
 from core.models import Comment, New
 
@@ -15,13 +16,15 @@ def view(request, pk):
     one_new.refresh_from_db(fields=["view"])
 
     if request.method == "POST":
-        user = request.POST.get("name", "").strip()
-        email = request.POST.get("email", "").strip()
+        if not request.user.is_authenticated:
+            messages.info(request, "Izoh yozish uchun avval ro'yxatdan o'ting yoki tizimga kiring.")
+            return redirect_to_login(request.get_full_path(), login_url="login")
+
         message = request.POST.get("text", "").strip()
         parent_id = request.POST.get("parent_id")
 
-        if not user or not message:
-            messages.error(request, "Ism va izoh matnini kiriting.")
+        if not message:
+            messages.error(request, "Izoh matnini kiriting.")
         else:
             parent = None
             if parent_id:
@@ -30,8 +33,9 @@ def view(request, pk):
                 ).first()
             Comment.objects.create(
                 new=one_new,
-                user=user[:55],
-                email=email,
+                author=request.user,
+                user=request.user.get_username()[:55],
+                email="",
                 message=message,
                 parent=parent,
             )
@@ -40,6 +44,7 @@ def view(request, pk):
 
     comments = (
         Comment.objects.filter(new=one_new, parent__isnull=True)
+        .select_related("author")
         .prefetch_related("replies")
         .order_by("-created")
     )

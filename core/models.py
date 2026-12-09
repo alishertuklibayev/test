@@ -112,6 +112,13 @@ class NewImage(models.Model):
 
 class Comment(models.Model):
     new = models.ForeignKey(New, on_delete=models.CASCADE, related_name="comments")
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="user_comments",
+    )
     user = models.CharField(max_length=55)
     email = models.EmailField(blank=True)
     message = models.TextField()
@@ -167,3 +174,44 @@ class Contact(models.Model):
         ordering = ("-created",)
         verbose_name = "Murojaat"
         verbose_name_plural = "Murojaatlar"
+
+
+
+class TelegramAccount(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="telegram_account",
+    )
+    chat_id = models.BigIntegerField(unique=True)
+    telegram_username = models.CharField(max_length=64, blank=True, default="")
+    first_name = models.CharField(max_length=128, blank=True, default="")
+    linked_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        handle = f"@{self.telegram_username}" if self.telegram_username else str(self.chat_id)
+        return f"{self.user.username} — {handle}"
+
+    class Meta:
+        verbose_name = "Telegram hisobi"
+        verbose_name_plural = "Telegram hisoblari"
+
+
+class TelegramLinkToken(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="telegram_link_tokens",
+    )
+    token_hash = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user.username} — Telegram ulash tokeni"
+
+    class Meta:
+        ordering = ("-created_at",)
+        verbose_name = "Telegram ulash tokeni"
+        verbose_name_plural = "Telegram ulash tokenlari"

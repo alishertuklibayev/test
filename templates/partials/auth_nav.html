@@ -1,0 +1,14 @@
+{% if user.is_authenticated %}
+  <div class="auth-nav">
+    <a class="auth-nav__user" href="{% url 'profile' %}" title="Shaxsiy kabinet">{{ user.username|truncatechars:14 }}</a>
+    <form method="post" action="{% url 'logout' %}" class="auth-nav__form">
+      {% csrf_token %}
+      <button type="submit" class="auth-nav__logout">Chiqish</button>
+    </form>
+  </div>
+{% else %}
+  <div class="auth-nav">
+    <a class="auth-nav__login" href="{% url 'login' %}">Kirish</a>
+    <a class="auth-nav__signup" href="{% url 'signup' %}">Ro'yxatdan o'tish</a>
+  </div>
+{% endif %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Kirish — 1news.uz{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-card">
+    <a href="{% url 'home' %}" class="logo auth-logo"><span class="logo__mark">1</span><span>news<small>.uz</small></span></a>
+    <p class="auth-eyebrow">Xush kelibsiz</p>
+    <h1 class="auth-title">Hisobingizga kiring</h1>
+    <p class="auth-description">Foydalanuvchi nomi va parolingizni kiriting. Telegram hisobingiz ulangan bo'lsa, tasdiqlash kodi bot orqali yuboriladi.</p>
+    {% if messages %}<div class="auth-messages">{% for message in messages %}<div class="auth-message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="auth-error">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        <div class="auth-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<span class="auth-error">{{ error }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit" class="btn auth-submit">Kirish</button>
+    </form>
+    <p class="auth-switch">Hisobingiz yo'qmi? <a href="{% url 'signup' %}">Ro'yxatdan o'ting</a></p>
+    <a href="{% url 'home' %}" class="auth-back">← Bosh sahifaga qaytish</a>
+  </section>
+</main>
+{% endblock %}
