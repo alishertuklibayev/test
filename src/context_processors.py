@@ -1,34 +1,19 @@
-from core.models import Category,New
-from core.utils import valyutalar
-def main(request):
+from core.models import Category, New
 
-    if request.path.startswith('/admin'):
+
+def global_site_data(request):
+    """Har bir ommaviy sahifa uchun menyu, ticker va footer yangiliklari."""
+    if request.path.startswith("/admin/"):
         return {}
 
-    categories = Category.objects.filter(is_menu=True)
-
-    ctx = {
-        'svejiy':New.objects.all().order_by('-id')[:8],
-        'categories': categories,
-        'valyuta': valyutalar(['rub', 'eur', 'usd'])
-
+    latest = (
+        New.objects.filter(is_published=True)
+        .select_related("category")
+        .order_by("-created")
+    )
+    return {
+        "categories": Category.objects.filter(is_menu=True).order_by("name"),
+        "footer_categories": Category.objects.filter(is_menu=True).order_by("name"),
+        "breaking_news": latest[:5],
+        "global_latest_news": latest[:8],
     }
-    return ctx
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

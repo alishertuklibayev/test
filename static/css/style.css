@@ -1282,3 +1282,19 @@ textarea.input { height: auto; min-height: 150px; padding: 14px 18px; resize: ve
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* Django form status messages */
+.messages { display: grid; gap: 8px; margin: 0 0 20px; }
+.messages .message { padding: 12px 16px; border-radius: 10px; background: var(--surface-2); color: var(--ink); border-left: 4px solid var(--accent); }
+.messages .success { border-left-color: #2f9e44; }
+.messages .error { border-left-color: #e63946; }
+.article__head .tag { display: inline-flex; }
+.article__cover img { display: block; }
+.comment__replies { margin-top: 12px; }
+
+
+/* News source attribution */
+.article-source { margin: 14px 0; padding: 10px 14px; color: var(--muted); background: var(--surface-2); border-radius: var(--radius-sm); font-size: 13px; }
+.article-source a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ticker__list a { text-decoration: none; }

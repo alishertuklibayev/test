@@ -9,12 +9,12 @@
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__left">
-        <span class="topbar__date">Shanba, 31 oktabr 2026</span>
-        <ul class="rates">
-          <li>USD <b>12 785,40</b> <span class="up">▲</span></li>
-          <li>EUR <b>13 912,06</b> <span class="down">▼</span></li>
-          <li>RUB <b>158,72</b> <span class="up">▲</span></li>
-        </ul>
+        <span class="topbar__date">{% now "j F Y" %}</span>
+        <div class="rates" aria-label="Valyuta kurslari" data-currency-ticker>
+          <span>USD <b data-rate-ticker="USD">—</b></span>
+          <span>EUR <b data-rate-ticker="EUR">—</b></span>
+          <span>RUB <b data-rate-ticker="RUB">—</b></span>
+        </div>
       </div>
       <div class="topbar__right">
         <nav class="lang" aria-label="Til">
@@ -36,21 +36,18 @@
   <!-- ===================== HEADER ===================== -->
   <header class="header">
     <div class="container header__inner">
-      <a href="index.html" class="logo" aria-label="1news.uz — bosh sahifa">
+      <a href="{% url 'home' %}" class="logo" aria-label="1news.uz — bosh sahifa">
         <span class="logo__mark">1</span><span>news<small>.uz</small></span>
       </a>
 
       <nav class="nav" aria-label="Asosiy menyu">
         <button type="button" class="icon-btn nav__close" data-menu-close aria-label="Menyuni yopish"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L.9 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.5z"/></svg></button>
         <ul class="nav__list">
-          <li><a href="category.html" class="nav__link">Iqtisodiyot</a></li>
-          <li><a href="category.html" class="nav__link">Siyosat</a></li>
-          <li><a href="category.html" class="nav__link">Jamiyat</a></li>
-          <li><a href="category.html" class="nav__link">Madaniyat</a></li>
-          <li><a href="category.html" class="nav__link">Sport</a></li>
-          <li><a href="category.html" class="nav__link">Dunyo</a></li>
-          <li><a href="category.html" class="nav__link">Texnologiya</a></li>
-          <li><a href="category.html" class="nav__link">Hodisalar</a></li>
+          {% for nav_category in categories %}
+            <li><a href="{{ nav_category.get_absolute_url }}" class="nav__link">{{ nav_category.name }}</a></li>
+          {% empty %}
+            <li><a href="{% url 'category' %}" class="nav__link">Yangiliklar</a></li>
+          {% endfor %}
         </ul>
       </nav>
 
@@ -64,17 +61,17 @@
     <!-- Qidiruv paneli -->
     <div class="search-panel">
       <div class="container">
-        <form action="search.html" method="get" class="search-form" role="search">
+        <form action="{% url 'search' %}" method="get" class="search-form" role="search">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="search" name="q" placeholder="Yangiliklar ichidan qidirish..." aria-label="Qidiruv so'zi">
           <button type="submit" class="btn">Qidirish</button>
         </form>
         <div class="search-panel__hints">
           Ko'p qidirilgan:
-          <a href="search.html" class="chip">festival</a>
-          <a href="search.html" class="chip">valyuta kursi</a>
-          <a href="search.html" class="chip">ob-havo</a>
-          <a href="search.html" class="chip">terma jamoa</a>
+          <a href="{% url 'search' %}" class="chip">festival</a>
+          <a href="{% url 'search' %}" class="chip">valyuta kursi</a>
+          <a href="{% url 'search' %}" class="chip">ob-havo</a>
+          <a href="{% url 'search' %}" class="chip">terma jamoa</a>
         </div>
       </div>
     </div>
@@ -87,774 +84,220 @@
       <span class="ticker__label">Tezkor</span>
       <div class="ticker__viewport">
         <ul class="ticker__list">
-          <li><a href="view.html"><time>18:42</time>Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></li>
-          <li><a href="view.html"><time>18:15</time>Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a></li>
-          <li><a href="view.html"><time>17:50</time>Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></li>
-          <li><a href="view.html"><time>17:22</time>Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></li>
-          <li><a href="view.html"><time>16:58</time>Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>18:42</time>Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>18:15</time>Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>17:50</time>Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>17:22</time>Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>16:58</time>Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></li>
+          {% for ticker_news in breaking_news %}
+            <li><a href="{{ ticker_news.get_absolute_url }}"><time>{{ ticker_news.created|date:"H:i" }}</time>{{ ticker_news.title }}</a></li>
+          {% empty %}
+            <li><span><time>--:--</time>Hozircha tezkor yangiliklar yo'q.</span></li>
+          {% endfor %}
+          {% for ticker_news in breaking_news %}
+            <li aria-hidden="true"><a href="{{ ticker_news.get_absolute_url }}"><time>{{ ticker_news.created|date:"H:i" }}</time>{{ ticker_news.title }}</a></li>
+          {% endfor %}
         </ul>
       </div>
     </div>
   </div>
 
+
   <!-- ===================== ASOSIY QISM ===================== -->
   <main class="main">
     <div class="container">
       <section class="hero" aria-label="Asosiy yangiliklar">
-        <article class="card card--overlay card--xl">
-          <div class="card__media">
-            <img src="{% static 'img/news/bazaar.svg' %}" alt="">
-          </div>
-          <div class="card__body">
-            <span class="tag tag--solid tag--culture">Madaniyat</span>
-            <h2 class="card__title"><a href="view.html">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a></h2>
-            <p class="card__excerpt">Uch kun davom etadigan festivalda hunarmandlar ko'rgazmasi, folklor konsertlari va milliy taomlar sayli bo'lib o'tadi.</p>
-            <div class="meta">
-              <time class="meta__date">31.10.2026</time>
-              <span class="meta__views">12 480</span>
-              <span class="meta__comments">48</span>
+        {% if featured_news %}
+          <article class="card card--overlay card--xl">
+            <div class="card__media">
+              {% if featured_news.image %}<img src="{{ featured_news.image.url }}" alt="{{ featured_news.title }}">
+              {% else %}<img src="{% static 'img/news/bazaar.svg' %}" alt="">{% endif %}
             </div>
-          </div>
-        </article>
-        <article class="card card--overlay">
-          <div class="card__media">
-            <img src="{% static 'img/news/solar.svg' %}" alt="">
-          </div>
-          <div class="card__body">
-            <span class="tag tag--solid tag--economy">Iqtisodiyot</span>
-            <h3 class="card__title"><a href="view.html">Navoiy viloyatida 500 MVt quvvatli quyosh elektr stansiyasi ishga tushdi</a></h3>
-            <div class="meta">
-              <time class="meta__date">30.10.2026</time>
-              <span class="meta__views">8 905</span>
+            <div class="card__body">
+              <a class="tag tag--solid" href="{{ featured_news.category.get_absolute_url }}">{{ featured_news.category.name }}</a>
+              <h1 class="card__title"><a href="{{ featured_news.get_absolute_url }}">{{ featured_news.title }}</a></h1>
+              <p class="card__excerpt">{{ featured_news.short_desc|truncatewords:30 }}</p>
+              <div class="meta">
+                <time class="meta__date">{{ featured_news.created|date:"d.m.Y H:i" }}</time>
+                <span class="meta__views">{{ featured_news.view }}</span>
+                <span class="meta__comments">{{ featured_news.comments.count }}</span>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="card card--overlay">
-          <div class="card__media">
-            <img src="{% static 'img/news/sport-football.svg' %}" alt="">
-          </div>
-          <div class="card__body">
-            <span class="tag tag--solid tag--sport">Sport</span>
-            <h3 class="card__title"><a href="view.html">Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a></h3>
-            <div class="meta">
-              <time class="meta__date">30.10.2026</time>
-              <span class="meta__views">6 312</span>
+          </article>
+        {% else %}
+          <article class="card card--overlay card--xl">
+            <div class="card__body"><h1 class="card__title">1news.uz</h1><p class="card__excerpt">Hozircha yangiliklar joylanmagan.</p></div>
+          </article>
+        {% endif %}
+
+        {% for item in latest_news|slice:"1:3" %}
+          <article class="card card--overlay">
+            <div class="card__media">
+              {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+              {% else %}<img src="{% static 'img/news/tech.svg' %}" alt="" loading="lazy">{% endif %}
             </div>
-          </div>
-        </article>
+            <div class="card__body">
+              <a class="tag tag--solid" href="{{ item.category.get_absolute_url }}">{{ item.category.name }}</a>
+              <h2 class="card__title"><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h2>
+              <div class="meta"><time class="meta__date">{{ item.created|date:"d.m.Y" }}</time><span class="meta__views">{{ item.view }}</span></div>
+            </div>
+          </article>
+        {% endfor %}
+
         <aside class="feed-box">
-          <div class="feed-box__head">
-            So'nggi yangiliklar
-            <span class="live">Jonli</span>
-          </div>
+          <div class="feed-box__head">So'nggi yangiliklar <span class="live">Jonli</span></div>
           <ul class="feed">
-            <li class="feed__item">
-              <time>18:42</time>
-              <div>
-                <a href="view.html">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a>
-                <div><span class="tag tag--economy">Iqtisodiyot</span></div>
-              </div>
-            </li>
-            <li class="feed__item">
-              <time>18:15</time>
-              <div>
-                <a href="view.html">Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a>
-                <div><span class="tag tag--sport">Sport</span></div>
-              </div>
-            </li>
-            <li class="feed__item">
-              <time>17:50</time>
-              <div>
-                <a href="view.html">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a>
-                <div><span class="tag tag--tech">Texnologiya</span></div>
-              </div>
-            </li>
-            <li class="feed__item">
-              <time>17:22</time>
-              <div>
-                <a href="view.html">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a>
-                <div><span class="tag tag--society">Jamiyat</span></div>
-              </div>
-            </li>
-            <li class="feed__item">
-              <time>16:58</time>
-              <div>
-                <a href="view.html">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a>
-                <div><span class="tag tag--world">Dunyo</span></div>
-              </div>
-            </li>
-            <li class="feed__item">
-              <time>16:30</time>
-              <div>
-                <a href="view.html">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a>
-                <div><span class="tag tag--culture">Madaniyat</span></div>
-              </div>
-            </li>
-            <li class="feed__item">
-              <time>16:05</time>
-              <div>
-                <a href="view.html">Kuchli shamol sababli poytaxtning ayrim hududlarida elektr ta'minoti uzildi</a>
-                <div><span class="tag tag--incident">Hodisalar</span></div>
-              </div>
-            </li>
-            <li class="feed__item">
-              <time>15:41</time>
-              <div>
-                <a href="view.html">Mahalliy kengashlarga saylovlar jadvali e'lon qilindi</a>
-                <div><span class="tag tag--politics">Siyosat</span></div>
-              </div>
-            </li>
-            <li class="feed__item">
-              <time>15:12</time>
-              <div>
-                <a href="view.html">Fermerlar uchun tomchilatib sug'orish tizimlariga subsidiya ajratiladi</a>
-                <div><span class="tag tag--economy">Iqtisodiyot</span></div>
-              </div>
-            </li>
+            {% for item in latest_feed %}
+              <li class="feed__item">
+                <time>{{ item.created|date:"H:i" }}</time>
+                <div>
+                  <a href="{{ item.get_absolute_url }}">{{ item.title }}</a>
+                  <div><a class="tag" href="{{ item.category.get_absolute_url }}">{{ item.category.name }}</a></div>
+                </div>
+              </li>
+            {% empty %}
+              <li class="feed__item">Hozircha yangiliklar yo'q.</li>
+            {% endfor %}
           </ul>
-          <a href="category.html" class="feed-box__more">Barcha yangiliklar</a>
+          <a href="{% url 'category' %}" class="feed-box__more">Barcha yangiliklar</a>
         </aside>
       </section>
+
       <section class="section">
         <div class="section-head">
           <h2 class="section-title">Ommabop</h2>
-          <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="{% url 'category' %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="grid grid--4 grid--scroll">
-          <article class="card">
-            <div class="card__media">
-              <img src="{% static 'img/news/tech.svg' %}" alt="" loading="lazy">
-              <span class="tag tag--solid tag--tech">Texnologiya</span>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title"><a href="view.html">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></h3>
-              <div class="meta">
-                <time class="meta__date">31.10.2026</time>
-                <span class="meta__views">12 480</span>
+          {% for item in popular_news %}
+            <article class="card">
+              <div class="card__media">
+                {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+                {% else %}<img src="{% static 'img/news/tech.svg' %}" alt="" loading="lazy">{% endif %}
+                <a class="tag tag--solid" href="{{ item.category.get_absolute_url }}">{{ item.category.name }}</a>
               </div>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__media">
-              <img src="{% static 'img/news/society.svg' %}" alt="" loading="lazy">
-              <span class="tag tag--solid tag--society">Jamiyat</span>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title"><a href="view.html">Ko'ngillilar harakati: 5 mingdan ortiq yoshlar ekologik aksiyaga qo'shildi</a></h3>
-              <div class="meta">
-                <time class="meta__date">30.10.2026</time>
-                <span class="meta__views">8 905</span>
+              <div class="card__body">
+                <h3 class="card__title"><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h3>
+                <div class="meta"><time class="meta__date">{{ item.created|date:"d.m.Y" }}</time><span class="meta__views">{{ item.view }}</span></div>
               </div>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__media">
-              <img src="{% static 'img/news/port.svg' %}" alt="" loading="lazy">
-              <span class="tag tag--solid tag--world">Dunyo</span>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title"><a href="view.html">Markaziy Osiyo davlatlari transport yo'lagini kengaytirishga kelishdi</a></h3>
-              <div class="meta">
-                <time class="meta__date">30.10.2026</time>
-                <span class="meta__views">6 312</span>
-              </div>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__media">
-              <img src="{% static 'img/news/education.svg' %}" alt="" loading="lazy">
-              <span class="tag tag--solid tag--society">Jamiyat</span>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title"><a href="view.html">Oliy ta'limga qabul: hujjat topshirish to'liq onlayn tarzda o'tkaziladi</a></h3>
-              <div class="meta">
-                <time class="meta__date">29.10.2026</time>
-                <span class="meta__views">5 770</span>
-              </div>
-            </div>
-          </article>
+            </article>
+          {% empty %}<p>Hozircha ommabop yangiliklar yo'q.</p>{% endfor %}
         </div>
       </section>
-      <!-- Reklama: NeoCoder (telefonda kvadrat banner ko'rsatiladi) -->
+
       <a href="https://neocoder.netlify.app" class="ad ad--wide" target="_blank" rel="noopener sponsored">
         <picture>
-          <source media="(max-width: 768px)" srcset="img/ads/neocoder-side.svg">
-          <img src="{% static 'img/ads/neocoder-wide.svg' %}" alt="NeoCoder — barmoqlaringizni tezlashtiring" loading="lazy">
+          <source media="(max-width: 768px)" srcset="{% static 'img/ads/neocoder-side.svg' %}">
+          <img src="{% static 'img/ads/neocoder-wide.svg' %}" alt="NeoCoder" loading="lazy">
         </picture>
       </a>
-      <div class="layout">
-        <div>
-          <section class="section">
-            <div class="section-head">
-              <h2 class="section-title" style="--tag: var(--c-incident)">Hodisalar</h2>
-              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
-            <div class="split">
-              <article class="card card--lg">
-                <div class="card__media">
-                  <img src="{% static 'img/news/incident.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--incident">Hodisalar</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Kuchli shamol sababli poytaxtning ayrim hududlarida elektr ta'minoti uzildi</a></h3>
-                  <p class="card__excerpt">Avariya-tiklash brigadalari tun davomida ishladi, ertalabga qadar ta'minot to'liq tiklandi.</p>
-                  <div class="meta">
-                    <time class="meta__date">31.10.2026</time>
-                    <span class="meta__views">12 480</span>
-                    <span class="meta__comments">17</span>
-                  </div>
-                </div>
-              </article>
-              <div class="stack">
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/road.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--incident">Hodisalar</span>
-                    <h3 class="card__title"><a href="view.html">Tungi reydlarda 300 dan ortiq yo'l harakati qoidabuzarligi aniqlandi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">30.10.2026</time>
-                    </div>
-                  </div>
-                </article>
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/city.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--society">Jamiyat</span>
-                    <h3 class="card__title"><a href="view.html">Poytaxtda 40 ta yangi bolalar maydonchasi va sport hududi barpo etildi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">30.10.2026</time>
-                    </div>
-                  </div>
-                </article>
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/bazaar.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--economy">Iqtisodiyot</span>
-                    <h3 class="card__title"><a href="view.html">Chorsu bozori rekonstruksiyadan so'ng yangi qiyofada ochildi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">29.10.2026</time>
-                    </div>
-                  </div>
-                </article>
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/health.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--society">Jamiyat</span>
-                    <h3 class="card__title"><a href="view.html">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">29.10.2026</time>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </section>
-          <section class="section">
-            <div class="section-head">
-              <h2 class="section-title" style="--tag: var(--c-politics)">Siyosat</h2>
-              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
-            <div class="grid grid--2">
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/politics.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--politics">Siyosat</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Parlamentda raqamli xizmatlar to'g'risidagi qonun loyihasi muhokama qilindi</a></h3>
-                  <p class="card__excerpt">Loyiha davlat xizmatlarini to'liq onlayn ko'rsatish, shaxsiy ma'lumotlarni himoya qilish va elektron imzodan foydalanish tartibini belgilaydi.</p>
-                  <div class="meta">
-                    <time class="meta__date">31.10.2026</time>
-                    <span class="meta__views">12 480</span>
-                    <span class="meta__comments">32</span>
-                  </div>
-                </div>
-              </article>
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/vote.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--politics">Siyosat</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Mahalliy kengashlarga saylovlar jadvali e'lon qilindi</a></h3>
-                  <p class="card__excerpt">Markaziy saylov komissiyasi nomzodlarni ro'yxatga olish va saylovoldi tashviqoti muddatlarini tasdiqladi.</p>
-                  <div class="meta">
-                    <time class="meta__date">30.10.2026</time>
-                    <span class="meta__views">8 905</span>
-                    <span class="meta__comments">9</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="grid grid--2" style="margin-top: 24px">
-              <article class="card card--row">
-                <div class="card__media">
-                  <img src="{% static 'img/news/world.svg' %}" alt="" loading="lazy">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--world">Dunyo</span>
-                  <h3 class="card__title"><a href="view.html">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">30.10.2026</time>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--row">
-                <div class="card__media">
-                  <img src="{% static 'img/news/education.svg' %}" alt="" loading="lazy">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--society">Jamiyat</span>
-                  <h3 class="card__title"><a href="view.html">Oliy ta'limga qabul: hujjat topshirish to'liq onlayn tarzda o'tkaziladi</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">29.10.2026</time>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--row">
-                <div class="card__media">
-                  <img src="{% static 'img/news/port.svg' %}" alt="" loading="lazy">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--world">Dunyo</span>
-                  <h3 class="card__title"><a href="view.html">Markaziy Osiyo davlatlari transport yo'lagini kengaytirishga kelishdi</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">29.10.2026</time>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--row">
-                <div class="card__media">
-                  <img src="{% static 'img/news/economy.svg' %}" alt="" loading="lazy">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--economy">Iqtisodiyot</span>
-                  <h3 class="card__title"><a href="view.html">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">28.10.2026</time>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-        </div>
-        <div class="sidebar">
-          <section class="widget">
-            <h3 class="widget__title">Kolumnistlar <a href="category.html" class="section-link">Barchasi</a></h3>
-            <ul class="authors">
-              <li>
-                <a href="category.html" class="author">
-                  <img src="{% static 'img/avatars/avatar-1.svg' %}" alt="Jasur Karimov" loading="lazy">
-                  <span>
-                    <span class="author__name">Jasur Karimov</span>
-                    <span class="author__role">Iqtisodchi, moliya bozorlari tahlilchisi</span>
-                    <span class="author__quote">«Inflyatsiya kutilmalari qanday shakllanadi?»</span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a href="category.html" class="author">
-                  <img src="{% static 'img/avatars/avatar-4.svg' %}" alt="Malika Rahimova" loading="lazy">
-                  <span>
-                    <span class="author__name">Malika Rahimova</span>
-                    <span class="author__role">Madaniyatshunos, san'atshunoslik nomzodi</span>
-                    <span class="author__quote">«Hunarmandchilik — tirik meros»</span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a href="category.html" class="author">
-                  <img src="{% static 'img/avatars/avatar-3.svg' %}" alt="Bobur Toshpo'latov" loading="lazy">
-                  <span>
-                    <span class="author__name">Bobur Toshpo'latov</span>
-                    <span class="author__role">Sport sharhlovchisi</span>
-                    <span class="author__quote">«Terma jamoaning yangi taktikasi haqida»</span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a href="category.html" class="author">
-                  <img src="{% static 'img/avatars/avatar-6.svg' %}" alt="Dilnoza Yusupova" loading="lazy">
-                  <span>
-                    <span class="author__name">Dilnoza Yusupova</span>
-                    <span class="author__role">Ta'lim sohasi ekspert</span>
-                    <span class="author__quote">«Maktab o'quvchisi uchun raqamli savodxonlik»</span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a href="category.html" class="author">
-                  <img src="{% static 'img/avatars/avatar-7.svg' %}" alt="Akmal Ergashev" loading="lazy">
-                  <span>
-                    <span class="author__name">Akmal Ergashev</span>
-                    <span class="author__role">IT-mutaxassis, startap asoschisi</span>
-                    <span class="author__quote">«Sun'iy intellekt va mehnat bozori»</span>
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </section>
-          <section class="subscribe">
-            <h3 class="subscribe__title">Kunning asosiy yangiliklari pochtangizda</h3>
-            <p>Har kuni ertalab soat 8:00 da eng muhim 5 ta xabarni yuboramiz. Spam yo'q.</p>
-            <form action="#" method="post">
-              <input type="email" name="email" class="input" placeholder="Email manzilingiz" required>
-              <button type="submit" class="btn btn--block">Obuna bo'lish</button>
-            </form>
-          </section>
-          <!-- Reklama: NeoCoder -->
-          <a href="https://neocoder.netlify.app" class="ad" target="_blank" rel="noopener sponsored">
-            <img src="{% static 'img/ads/neocoder-side.svg' %}" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
-          </a>
-        </div>
-      </div>
-    </div>
 
-    <!-- Madaniyat lentasi -->
-    <section class="band">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" style="--tag: var(--c-culture)">Madaniyat</h2>
-          <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="mosaic">
-          <article class="card card--overlay card--xl">
-            <div class="card__media">
-              <img src="{% static 'img/news/culture-theatre.svg' %}" alt="">
-            </div>
-            <div class="card__body">
-              <span class="tag tag--solid tag--culture">Madaniyat</span>
-              <h3 class="card__title"><a href="view.html">Milliy teatrda yangi mavsum premyerasi: «Kecha va kunduz» sahnada</a></h3>
-              <p class="card__excerpt">Spektakl rejissyori klassik asarni zamonaviy sahna tili va jonli musiqa bilan qayta talqin qildi.</p>
-              <div class="meta">
-                <time class="meta__date">31.10.2026</time>
-                <span class="meta__views">12 480</span>
-                <span class="meta__comments">21</span>
-              </div>
-            </div>
-          </article>
-          <article class="card card--overlay">
-            <div class="card__media">
-              <img src="{% static 'img/news/culture-ikat.svg' %}" alt="">
-            </div>
-            <div class="card__body">
-              <span class="tag tag--solid tag--culture">Madaniyat</span>
-              <h3 class="card__title"><a href="view.html">Marg'ilon ustalari ikat matolarini xalqaro ko'rgazmada namoyish etdi</a></h3>
-              <div class="meta">
-                <time class="meta__date">30.10.2026</time>
-                <span class="meta__views">8 905</span>
-              </div>
-            </div>
-          </article>
-          <article class="card card--overlay">
-            <div class="card__media">
-              <img src="{% static 'img/news/music.svg' %}" alt="">
-            </div>
-            <div class="card__body">
-              <span class="tag tag--solid tag--culture">Madaniyat</span>
-              <h3 class="card__title"><a href="view.html">Dutor ijrochilari tanlovida 12 viloyatdan 80 nafar ishtirokchi bellashdi</a></h3>
-              <div class="meta">
-                <time class="meta__date">30.10.2026</time>
-                <span class="meta__views">6 312</span>
-              </div>
-            </div>
-          </article>
-          <article class="card card--overlay">
-            <div class="card__media">
-              <img src="{% static 'img/news/bazaar.svg' %}" alt="">
-            </div>
-            <div class="card__body">
-              <span class="tag tag--solid tag--culture">Madaniyat</span>
-              <h3 class="card__title"><a href="view.html">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a></h3>
-              <div class="meta">
-                <time class="meta__date">29.10.2026</time>
-                <span class="meta__views">5 770</span>
-              </div>
-            </div>
-          </article>
-          <article class="card card--overlay">
-            <div class="card__media">
-              <img src="{% static 'img/news/mountains.svg' %}" alt="">
-            </div>
-            <div class="card__body">
-              <span class="tag tag--solid tag--sport">Sport</span>
-              <h3 class="card__title"><a href="view.html">Chimyonda qishki mavsum oldidan yangi kanat yo'li sinovdan o'tkazildi</a></h3>
-              <div class="meta">
-                <time class="meta__date">29.10.2026</time>
-                <span class="meta__views">4 118</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <div class="container">
       <div class="layout">
-        <div>
-          <section class="section">
-            <div class="section-head">
-              <h2 class="section-title" style="--tag: var(--c-society)">Jamiyat</h2>
-              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
-            <div class="grid grid--3">
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/society.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--society">Jamiyat</span>
+        <div class="main-column">
+          {% for section in sections %}
+            {% if section.news %}
+              <section class="section">
+                <div class="section-head">
+                  <h2 class="section-title">{{ section.category.name }}</h2>
+                  <a href="{{ section.category.get_absolute_url }}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Ko'ngillilar harakati: 5 mingdan ortiq yoshlar ekologik aksiyaga qo'shildi</a></h3>
-                  <p class="card__excerpt">Aksiya davomida 12 ta shaharda bog'lar tozalandi va 40 mingdan ortiq ko'chat o'tqazildi.</p>
-                  <div class="meta">
-                    <time class="meta__date">31.10.2026</time>
-                    <span class="meta__views">12 480</span>
-                  </div>
+                <div class="grid grid--2">
+                  {% for item in section.news %}
+                    <article class="card">
+                      <div class="card__media">
+                        {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+                        {% else %}<img src="{% static 'img/news/society.svg' %}" alt="" loading="lazy">{% endif %}
+                        <a class="tag tag--solid" href="{{ section.category.get_absolute_url }}">{{ section.category.name }}</a>
+                      </div>
+                      <div class="card__body">
+                        <h3 class="card__title"><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h3>
+                        <p class="card__excerpt">{{ item.short_desc|truncatewords:22 }}</p>
+                        <div class="meta"><time class="meta__date">{{ item.created|date:"d.m.Y" }}</time><span class="meta__views">{{ item.view }}</span></div>
+                      </div>
+                    </article>
+                  {% endfor %}
                 </div>
-              </article>
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/health.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--society">Jamiyat</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></h3>
-                  <p class="card__excerpt">Poliklinikalar zamonaviy diagnostika uskunalari bilan jihozlangan va kuniga 300 nafargacha bemorni qabul qila oladi.</p>
-                  <div class="meta">
-                    <time class="meta__date">30.10.2026</time>
-                    <span class="meta__views">8 905</span>
-                  </div>
-                </div>
-              </article>
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/city.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--society">Jamiyat</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Poytaxtda 40 ta yangi bolalar maydonchasi va sport hududi barpo etildi</a></h3>
-                  <p class="card__excerpt">Maydonchalar inklyuziv jihozlar bilan ta'minlangan bo'lib, ular imkoniyati cheklangan bolalar uchun ham qulay.</p>
-                  <div class="meta">
-                    <time class="meta__date">30.10.2026</time>
-                    <span class="meta__views">6 312</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-          <section class="section">
-            <div class="section-head">
-              <h2 class="section-title" style="--tag: var(--c-economy)">Iqtisodiyot</h2>
-              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
-            <div class="split">
-              <article class="card card--overlay card--xl">
-                <div class="card__media">
-                  <img src="{% static 'img/news/economy.svg' %}" alt="">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--solid tag--economy">Iqtisodiyot</span>
-                  <h3 class="card__title"><a href="view.html">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></h3>
-                  <p class="card__excerpt">Dastur doirasida tadbirkorlar 3 yilgacha muddatga, garovsiz va pasaytirilgan foiz stavkasida mablag' olishi mumkin bo'ladi.</p>
-                  <div class="meta">
-                    <time class="meta__date">31.10.2026</time>
-                    <span class="meta__views">12 480</span>
-                    <span class="meta__comments">12</span>
-                  </div>
-                </div>
-              </article>
-              <div class="stack">
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/bazaar.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--economy">Iqtisodiyot</span>
-                    <h3 class="card__title"><a href="view.html">Chorsu bozori rekonstruksiyadan so'ng yangi qiyofada ochildi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">30.10.2026</time>
-                    </div>
-                  </div>
-                </article>
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/solar.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--economy">Iqtisodiyot</span>
-                    <h3 class="card__title"><a href="view.html">Navoiy viloyatida 500 MVt quvvatli quyosh elektr stansiyasi ishga tushdi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">30.10.2026</time>
-                    </div>
-                  </div>
-                </article>
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/cotton.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--economy">Iqtisodiyot</span>
-                    <h3 class="card__title"><a href="view.html">Fermerlar uchun tomchilatib sug'orish tizimlariga subsidiya ajratiladi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">29.10.2026</time>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </section>
-          <section class="section">
-            <div class="section-head">
-              <h2 class="section-title" style="--tag: var(--c-world)">Dunyo</h2>
-              <a href="category.html" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
-            <div class="grid grid--2">
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/world.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--world">Dunyo</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></h3>
-                  <p class="card__excerpt">Sammit ishtirokchilari 2035-yilgacha chiqindilarni qisqartirish bo'yicha yangi maqsadlarni kelishib olishga harakat qilmoqda.</p>
-                  <div class="meta">
-                    <time class="meta__date">31.10.2026</time>
-                    <span class="meta__views">12 480</span>
-                  </div>
-                </div>
-              </article>
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/port.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--world">Dunyo</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Markaziy Osiyo davlatlari transport yo'lagini kengaytirishga kelishdi</a></h3>
-                  <p class="card__excerpt">Yangi yo'lak yuk tashish muddatini qariyb ikki baravarga qisqartirishi kutilmoqda.</p>
-                  <div class="meta">
-                    <time class="meta__date">30.10.2026</time>
-                    <span class="meta__views">8 905</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="more-wrap">
-              <a href="category.html" class="btn btn--ghost">Ko'proq yangiliklar <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
-          </section>
+              </section>
+            {% endif %}
+          {% empty %}
+            <section class="section"><p>Bo'limlarda hozircha yangiliklar yo'q.</p></section>
+          {% endfor %}
         </div>
-        <div class="sidebar">
-          <section class="weather">
+
+        <aside class="sidebar">
+          <section class="weather" data-weather-widget>
             <div class="weather__top">
               <div>
-                <div class="weather__city">Toshkent</div>
-                <div class="weather__date">Shanba, 31 oktabr</div>
+                <div class="weather__city" data-weather-city>Toshkent</div>
+                <div class="weather__date" data-weather-date>Ob-havo ma'lumoti</div>
               </div>
-              <select class="select" aria-label="Shaharni tanlang">
-                <option>Toshkent</option>
-                <option>Samarqand</option>
-                <option>Buxoro</option>
-                <option>Namangan</option>
+              <select class="select" aria-label="Shaharni tanlang" data-weather-city-select>
+                <option value="tashkent">Toshkent</option>
+                <option value="samarkand">Samarqand</option>
+                <option value="bukhara">Buxoro</option>
+                <option value="namangan">Namangan</option>
+                <option value="andijan">Andijon</option>
+                <option value="fergana">Farg'ona</option>
+                <option value="nukus">Nukus</option>
+                <option value="urgench">Urganch</option>
               </select>
             </div>
             <div class="weather__now">
-              <img src="{% static 'img/weather/cloud-sun.svg' %}" alt="">
+              <img src="{% static 'img/weather/cloud-sun.svg' %}" alt="" data-weather-icon>
               <div>
-                <div class="weather__temp">+18°</div>
-                <div class="weather__desc">Qisman bulutli · Shamol 4 m/s</div>
+                <div class="weather__temp" data-weather-temp>—°</div>
+                <div class="weather__desc" data-weather-desc>Ob-havo yuklanmoqda...</div>
+                <div class="weather__details" data-weather-details></div>
               </div>
             </div>
-            <ul class="weather__days">
-              <li>Yak<img src="{% static 'img/weather/sun.svg' %}" alt=""><b>+20°</b></li>
-              <li>Du<img src="{% static 'img/weather/cloud.svg' %}" alt=""><b>+16°</b></li>
-              <li>Se<img src="{% static 'img/weather/rain.svg' %}" alt=""><b>+12°</b></li>
-              <li>Chor<img src="{% static 'img/weather/cloud-sun.svg' %}" alt=""><b>+15°</b></li>
-            </ul>
+            <ul class="weather__days" data-weather-days><li>Yuklanmoqda...</li></ul>
           </section>
+
           <section class="widget">
-            <h3 class="widget__title">Valyuta kurslari <span class="meta">MB, bugun</span></h3>
+            <h3 class="widget__title">Valyuta kurslari <span class="meta" data-currency-date>MB rasmiy kursi</span></h3>
             <table class="rates-table">
-              <thead>
-                <tr><th>Valyuta</th><th>Kurs</th><th>O'zgarish</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><span class="cur"><span class="flag">$</span> USD</span></td><td>12 785,40</td><td class="up">+14,20</td></tr>
-                <tr><td><span class="cur"><span class="flag">€</span> EUR</span></td><td>13 912,06</td><td class="down">−8,35</td></tr>
-                <tr><td><span class="cur"><span class="flag">₽</span> RUB</span></td><td>158,72</td><td class="up">+0,41</td></tr>
-                <tr><td><span class="cur"><span class="flag">£</span> GBP</span></td><td>16 540,18</td><td class="down">−21,10</td></tr>
-              </tbody>
+              <thead><tr><th>Valyuta</th><th>Kurs</th><th>O'zgarish</th></tr></thead>
+              <tbody data-currency-rows><tr><td colspan="3">Kurslar yuklanmoqda...</td></tr></tbody>
             </table>
           </section>
+
           <section class="widget">
-            <h3 class="widget__title">Texnologiya <a href="category.html" class="section-link">Barchasi</a></h3>
+            <h3 class="widget__title">So'nggi xabarlar</h3>
             <div class="stack">
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/tech.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--tech">Texnologiya</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">31.10.2026</time>
-                    <span class="meta__views">12 480</span>
+              {% for item in global_latest_news|slice:"0:4" %}
+                <article class="card card--row">
+                  <div class="card__media">
+                    {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+                    {% else %}<img src="{% static 'img/news/tech.svg' %}" alt="" loading="lazy">{% endif %}
                   </div>
-                </div>
-              </article>
-              <article class="card card--row">
-                <div class="card__media">
-                  <img src="{% static 'img/news/train.svg' %}" alt="" loading="lazy">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--tech">Texnologiya</span>
-                  <h3 class="card__title"><a href="view.html">Toshkent–Samarqand yo'nalishida yangi tezyurar poyezd qatnovi boshlandi</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">30.10.2026</time>
+                  <div class="card__body">
+                    <span class="tag">{{ item.category.name }}</span>
+                    <h3 class="card__title"><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h3>
                   </div>
-                </div>
-              </article>
+                </article>
+              {% empty %}<p>Hozircha xabarlar yo'q.</p>{% endfor %}
             </div>
           </section>
+
           <section class="widget slider" data-slider>
             <h3 class="widget__title">
-              Fotoreportaj
+              Fotogalereya
               <span class="slider__nav">
                 <button type="button" class="slider__btn" data-prev aria-label="Oldingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
                 <button type="button" class="slider__btn" data-next aria-label="Keyingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
               </span>
             </h3>
             <div class="slider__track">
-              <figure class="photo-slide">
-                <img src="{% static 'img/news/culture-ikat.svg' %}" alt="" loading="lazy">
-                <span class="count"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg> 24 ta surat</span>
-                <figcaption><a href="view.html">Marg'ilon atlasi: ustalar ish jarayonidan lavhalar</a></figcaption>
-              </figure>
-              <figure class="photo-slide">
-                <img src="{% static 'img/news/mountains.svg' %}" alt="" loading="lazy">
-                <span class="count"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg> 18 ta surat</span>
-                <figcaption><a href="view.html">Chimyon tog'larida birinchi qor</a></figcaption>
-              </figure>
-              <figure class="photo-slide">
-                <img src="{% static 'img/news/bazaar.svg' %}" alt="" loading="lazy">
-                <span class="count"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg> 32 ta surat</span>
-                <figcaption><a href="view.html">Kechki Buxoro: festival kunlaridan suratlar</a></figcaption>
-              </figure>
+              <figure class="photo-slide"><img src="{% static 'img/news/culture-ikat.svg' %}" alt="" loading="lazy"><figcaption>Milliy hunarmandchilik</figcaption></figure>
+              <figure class="photo-slide"><img src="{% static 'img/news/mountains.svg' %}" alt="" loading="lazy"><figcaption>O'zbekiston tabiati</figcaption></figure>
+              <figure class="photo-slide"><img src="{% static 'img/news/bazaar.svg' %}" alt="" loading="lazy"><figcaption>Shahar hayoti</figcaption></figure>
             </div>
           </section>
-        </div>
+
+          <section class="subscribe">
+            <h3 class="subscribe__title">Kunning asosiy yangiliklari pochtangizda</h3>
+            <p>Eng muhim xabarlarni email orqali oling.</p>
+            <form action="{% url 'subscribe' %}" method="post">{% csrf_token %}
+              <input type="email" name="email" class="input" placeholder="Email manzilingiz" required>
+              <button type="submit" class="btn btn--block">Obuna bo'lish</button>
+            </form>
+          </section>
+        </aside>
       </div>
     </div>
   </main>
@@ -864,7 +307,7 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__about">
-          <a href="index.html" class="logo"><span class="logo__mark">1</span><span>news<small>.uz</small></span></a>
+          <a href="{% url 'home' %}" class="logo"><span class="logo__mark">1</span><span>news<small>.uz</small></span></a>
           <p>1news.uz — O'zbekiston va dunyodagi ijtimoiy-siyosiy, iqtisodiy, madaniy va sport hayotini yorituvchi internet-nashr.</p>
           <div class="social">
             <a href="#" aria-label="Telegram"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 9-8.1c.4-.3-.1-.5-.6-.2L6.5 13.2 1.7 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
@@ -877,24 +320,21 @@
         <div>
           <h4 class="footer__title">Bo'limlar</h4>
           <ul class="footer__links">
-            <li><a href="category.html">Iqtisodiyot</a></li>
-            <li><a href="category.html">Siyosat</a></li>
-            <li><a href="category.html">Jamiyat</a></li>
-            <li><a href="category.html">Madaniyat</a></li>
-            <li><a href="category.html">Sport</a></li>
-            <li><a href="category.html">Dunyo</a></li>
-            <li><a href="category.html">Texnologiya</a></li>
-            <li><a href="category.html">Hodisalar</a></li>
+            {% for footer_category in footer_categories %}
+              <li><a href="{{ footer_category.get_absolute_url }}">{{ footer_category.name }}</a></li>
+            {% empty %}
+              <li><a href="{% url 'category' %}">Yangiliklar</a></li>
+            {% endfor %}
           </ul>
         </div>
         <div>
           <h4 class="footer__title">Nashr haqida</h4>
           <ul class="footer__links">
-            <li><a href="contact.html">Biz haqimizda</a></li>
-            <li><a href="contact.html">Tahririyat</a></li>
-            <li><a href="contact.html">Reklama</a></li>
-            <li><a href="contact.html">Vakansiyalar</a></li>
-            <li><a href="contact.html">Aloqa</a></li>
+            <li><a href="{% url 'contact' %}">Biz haqimizda</a></li>
+            <li><a href="{% url 'contact' %}">Tahririyat</a></li>
+            <li><a href="{% url 'contact' %}">Reklama</a></li>
+            <li><a href="{% url 'contact' %}">Vakansiyalar</a></li>
+            <li><a href="{% url 'contact' %}">Aloqa</a></li>
           </ul>
         </div>
         <div>
@@ -906,11 +346,11 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <p><span class="age">16+</span>© 2017–2026 1news.uz. Materiallardan foydalanilganda havola majburiy.</p>
+        <p><span class="age">16+</span>© 2017–{% now 'Y' %} 1news.uz. Materiallardan foydalanilganda havola majburiy.</p>
         <nav>
           <a href="#">Maxfiylik siyosati</a>
           <a href="#">Foydalanish shartlari</a>
-          <a href="contact.html">Aloqa</a>
+          <a href="{% url 'contact' %}">Aloqa</a>
         </nav>
       </div>
     </div>

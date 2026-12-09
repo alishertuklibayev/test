@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | 1news.uz boshqaruv paneli{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin/css/1news-admin.css' %}?v=20261209-2">
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name" class="one-news-brand">
+    <a href="{% url 'admin:index' %}">
+      <span class="one-news-mark">1</span>
+      <span>news<small>.uz</small></span>
+      <em>Boshqaruv paneli</em>
+    </a>
+  </div>
+{% endblock %}
+
+{% block nav-global %}
+  <div class="one-news-toplink">
+    <a href="/" target="_blank" rel="noopener">Saytni ko'rish ↗</a>
+  </div>
+{% endblock %}
